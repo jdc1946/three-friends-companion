@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Invitation · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>Invitation</h1>
+<p>How to Read This Book</p>
+
+<p>This is a book about a single question, the one my grandson, Joshua, asked on the walk home from the park: if God forgives, why did Jesus have to die? I do not believe it can be answered satisfactorily in a sentence. It has to be approached step by step.</p>
+
+<p>I have chosen an image to walk by. In the chapters that follow, I read the Bible’s story as one might follow a river, <a class="nref" href="#n-tx001a" data-n="tx001a">from its source to the sea</a>. Let me be plain: this is a chosen lens, not a hidden claim. I am not suggesting that scripture is secretly about a river. I am saying that I find the river’s shape a useful way to hold the story’s shape. <a class="nref" href="#n-tx263a" data-n="tx263a">A river begins small and particular</a>, at a spring in high country. It runs downhill, takes in its tributaries, is turned aside by obstructions, slows into pools and quickens again, and arrives at last as something wide enough to meet the open sea. The biblical narrative moves in much the same way: from a garden and a single family, through the long descent of Israel’s history, around the great obstruction of human failure, to a breadth at the end that takes in the whole world. To read the story as a river is to keep its motion in view and to remember at every stage where the water has come from and where it is going.</p>
+
+<p>The river also explains the book’s patience. It does not begin by naming Jesus. It begins with the world that was waiting for him: a good creation, a break that runs to the root, and a God who keeps binding himself tighter each time to mend what he made. There is the whole length of the Old Testament before a single Galilean road, and I would ask you to stay with the long way. The need for a rescuer is written into the world long before the rescuer arrives, and Joshua’s question will only mean what it should if we have first seen the need it answers. The walk is imaginative; the reading is not. When I write that we have paused at a bend, or that the river forks, I mean only that we have reached that point in the story. There is no boat, and there is no pretending. At each stage, what there is is the text itself, read as closely as I can manage.</p>
+
+<p>There is a second image, and it belongs to the conversation rather than the journey. Near the beginning of the story I follow, <a class="nref" href="#n-tx002a" data-n="tx002a">three strangers come to Abraham’s tent</a> in the heat of the day. He runs to meet them, presses them to stay, and sets a meal before them, bread that Sarah bakes and a calf killed for guests he does not yet know to be anything more than travellers. Only once the meal is set before them does it emerge that they carry God’s own word: the promise, against all expectation, of a son. The Quran tells a version of the same story, Ibrahim and the roasted calf, and the child announced, though its guests do not touch the food. It is one of the oldest pictures in both our scriptures of what happens when a stranger is welcomed to the table. The guest turns out to bear more than you expected, and a future is spoken about at the table.</p>
+
+<p>That is the other thing this book is: not only a river to be walked, but a table to be kept. I do not read the story alone. I set it down between a friend who reads it differently and me, and we talk, as people do who have eaten together and mean to keep doing so. The friend I have called Hamza, already confessed to be a composite, runs through these pages. Where we differ, and we differ deeply, I have let the difference stand at its full weight rather than blur it into an agreement that would cost neither of us anything. A serious disagreement, honestly held, is worth more than a false peace, and it is a firm ground on which a friendship across this distance can stand.</p>
+
+<p>This way of reading has a name and a history I did not give it. There is a practice called Scriptural Reasoning, in which Jews, Christians, and Muslims sit together over one another’s scriptures, each hosting their own text and reading it aloud in the others’ hearing. Its aim is not to reach agreement. In a phrase the practice itself uses, it is not consensus but friendship: to understand one another better and to become friends across the very things that divide us. I have sat at those tables many times, and this book is, in one sense, a Scriptural Reasoning table of its own, narrowed to two readers and carried on over years rather than an afternoon.</p>
+
+<p>Both scriptures also ask the reader to look. The Bible says that the heavens tell the glory of God, and the Quran says that there are signs in the heavens and the earth for those who think. Both also say that people walk past them. So now and then the chapters stop at a river, a wadi, or a mountain, and Hamza and I look at what is there before going on.</p>
+
+<p>What follows began as letters in response to Joshua’s question: I promised him one a week after Coronation Day, each covering the next stretch of the river. The weekly letter did not materialise. Nine were written. They became the basis for this book, and the rest of the chapters grew from them. Along the way, the idea came to end each chapter with something he could watch on his phone. The chapters have retained the letters’ shape.</p>
+
+<p>Most chapters follow the same structure, so you can feel where you are. It begins with where we are in the story, the biblical text for that stretch of the river. It asks what happened here, what the ancient or first-century world assumed, and what we have to recover. And it asks what it means to stand here, what the text says when read in the light of the whole. Where the two traditions meet the same text and part company, Hamza speaks for himself under the heading At the Table, in his own voice, so the disagreement is between his faith and mine, not between his faith and my summary of it. The name is deliberate. These are differences best met not across a distance but over food, in one another’s company, where I have always met them.</p>
+
+<p>One thing the reader should expect. I do not treat the Trinity as a doctrine to be proved from a few verses. I have let Father, Son, and Spirit appear where the story brings them in, and I name them together at the Jordan in Chapter 26, where Hamza meets them and objects. The objection is his. The claim it answers is mine, and I have tried to give it the same room.</p>
+
+<p>One movement stands outside the river. When the water reaches the sea, a chapter called Reading a Friend’s Book turns the same reading back onto Hamza’s own scripture. Nobody asked me to do that, and that chapter begins by saying so. I had spent a whole book doing it to my own scripture, and it would have been poor honesty to stop at my friend’s door. And there the river gives way to the single image the whole book has been moving towards: not two people calling to each other across a distance, but two people in the same room. After that, two short sections bring the book back to the people it began with: a Saturday at a foodbank, and a last look at where the question has led.</p>
+
+<p>A word on the scholarship behind these readings. I have leaned throughout on the work of biblical scholars and writers on the Quran, but I have mostly kept their names out of the running text so the reading can move without a scaffold of citations. They are acknowledged, with gratitude and in full, in the bibliography. At the back you will also find notes for each chapter, keyed by phrase rather than by number, which carry the background and the references the running text leaves out; a list of the passages cited; and questions for each chapter, for those who want to talk it over in a group. Each chapter ends with a short list of videos on its biblical and Quranic material, and you can access the same videos, plus more, on a companion website, <a href="https://three-friends-one-conversation.netlify.app/" target="_blank" rel="noopener">three-friends-one-conversation.netlify.app</a>, which goes further into the scholarship behind each chapter than the book has room for. None of the materials is compulsory. I am not trying to win. I am trying to show you the river and to walk it honestly alongside someone who sees it differently. Where I hold a conviction, I will say so. But the aim is not to hand you a conclusion at the delta. It is to put you on the bank, with the text before you and the real questions in view, and to let you walk.</p>
+<div class="box watch" id="watch"><h2>Watch</h2><ul><li><a href="https://bibleproject.com/videos/what-is-bible" target="_blank" rel="noopener">What Is the Bible?</a></li><li><a href="https://bibleproject.com/videos/the-story-of-the-bible" target="_blank" rel="noopener">The Story of the Bible</a></li><li><a href="https://bibleproject.com/videos/water-of-life" target="_blank" rel="noopener">Water of Life</a></li></ul></div><details class="box notes-list"><summary><strong>Notes for this section</strong> (3)</summary><dl><dt id="n-tx001a">from its source to the sea</dt><dd><p>The book’s five acts (Creation; the Fall; Israel; Jesus; the River
+Reaches the Sea) follow the five-act reading of the biblical drama set
+out by N. T. Wright, whose acts run Creation, Fall, Israel, Jesus, and
+the Church, the last being the unfinished act in which the church still
+lives. This book’s fifth act begins with the church (Chapter 31) and
+carries the story on to the new creation (Chapter 32). Wright proposed
+it in “How Can the Bible Be Authoritative?” (1991) and developed it in
+The New Testament and the People of God (1992) and Scripture and the
+Authority of God (2005). The river is this book’s own image for that
+shape; the five-act framing is Wright’s.</p>
+</dd><dt id="n-tx263a">A river begins small and particular</dt><dd><p>The Bible puts a river at the start of its story, another at its
+hinge and a third at its close. A river flows out of Eden to water the
+garden (Genesis 2:10). Water flows from under the threshold of the
+Temple, deepens as it goes, and makes the salt sea fresh (Ezekiel
+47:1–12). And the last chapter shows “the river of the water of life”
+flowing from the throne of God and of the Lamb (Revelation 22:1–2). The
+image of the Bible as one river is this book’s own, but the Bible
+supplies the water.</p>
+</dd><dt id="n-tx002a">three strangers come to Abraham&#x27;s tent</dt><dd><p>Genesis 18:1–15. By the oaks of Mamre, Abraham welcomes three
+visitors in the heat of the day, has Sarah bake and a calf prepared, and
+over the meal hears them announce that Sarah, long past childbearing,
+will bear a son; they prove to be the LORD, or his messengers. Hebrews
+13:2 remembers the scene as the pattern of hospitality: “some have
+entertained angels without knowing it.” The Quran recounts the same
+episode (Surah 11:69–74; 51:24–30): the honoured guests come to Ibrahim;
+he brings a roasted calf; and they announce the birth of a son. In
+Genesis the guests eat (18:8); in the Quran their hands do not reach for
+the food, which alarms their host until they reassure him (11:70). Both
+traditions call Abraham the friend of God (Isaiah 41:8; 2 Chronicles
+20:7; James 2:23; Quran 4:125). Al-Qurṭubī, on 4:125, lists several
+reasons for the Quranic title, including two reports, attributed to the
+Prophet through Jābir ibn ʿAbdallāh and ʿAbdallāh ibn ʿAmr, that God
+took Ibrahim as khalīl for his feeding of food.</p>
+</dd></dl></details><div class="pn"><a href="the-question-gathers-a-community.html">&larr; The Question Gathers a Community</a><a href="chapter-01.html">Creation &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx001a": ["from its source to the sea", "<p>The book’s five acts (Creation; the Fall; Israel; Jesus; the River\nReaches the Sea) follow the five-act reading of the biblical drama set\nout by N. T. Wright, whose acts run Creation, Fall, Israel, Jesus, and\nthe Church, the last being the unfinished act in which the church still\nlives. This book’s fifth act begins with the church (Chapter 31) and\ncarries the story on to the new creation (Chapter 32). Wright proposed\nit in “How Can the Bible Be Authoritative?” (1991) and developed it in\nThe New Testament and the People of God (1992) and Scripture and the\nAuthority of God (2005). The river is this book’s own image for that\nshape; the five-act framing is Wright’s.</p>\n"], "tx263a": ["A river begins small and particular", "<p>The Bible puts a river at the start of its story, another at its\nhinge and a third at its close. A river flows out of Eden to water the\ngarden (Genesis 2:10). Water flows from under the threshold of the\nTemple, deepens as it goes, and makes the salt sea fresh (Ezekiel\n47:1–12). And the last chapter shows “the river of the water of life”\nflowing from the throne of God and of the Lamb (Revelation 22:1–2). The\nimage of the Bible as one river is this book’s own, but the Bible\nsupplies the water.</p>\n"], "tx002a": ["three strangers come to Abraham's tent", "<p>Genesis 18:1–15. By the oaks of Mamre, Abraham welcomes three\nvisitors in the heat of the day, has Sarah bake and a calf prepared, and\nover the meal hears them announce that Sarah, long past childbearing,\nwill bear a son; they prove to be the LORD, or his messengers. Hebrews\n13:2 remembers the scene as the pattern of hospitality: “some have\nentertained angels without knowing it.” The Quran recounts the same\nepisode (Surah 11:69–74; 51:24–30): the honoured guests come to Ibrahim;\nhe brings a roasted calf; and they announce the birth of a son. In\nGenesis the guests eat (18:8); in the Quran their hands do not reach for\nthe food, which alarms their host until they reassure him (11:70). Both\ntraditions call Abraham the friend of God (Isaiah 41:8; 2 Chronicles\n20:7; James 2:23; Quran 4:125). Al-Qurṭubī, on 4:125, lists several\nreasons for the Quranic title, including two reports, attributed to the\nProphet through Jābir ibn ʿAbdallāh and ʿAbdallāh ibn ʿAmr, that God\ntook Ibrahim as khalīl for his feeding of food.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>

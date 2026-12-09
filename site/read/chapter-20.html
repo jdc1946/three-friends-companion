@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Chapter 20: Image Outran Faithfulness · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>Chapter 20: Image Outran Faithfulness</h1>
+<p>The failure did not stop with the judges. Before Israel ever had a king, it reached the one office that was meant to hold steady when everything else drifted: the priesthood. At Shiloh, where the Ark and the sanctuary then were, the old priest Eli let his sons run the place as they liked. They were priests who did not know God, fattening themselves on the offerings meant for him. When Israel carried the Ark into battle against the Philistines, as if God could be used like a charm, it was captured, Eli’s sons were killed, and Eli fell dead at the news. His daughter-in-law, dying in childbirth, named the boy Ichabod, the glory has departed, for the Ark of God was taken. The office set up to keep Israel near God had rotted from the inside, and the presence itself had gone. That was the ground out of which the demand for a king came.</p>
+
+<p>When Israel asked for a king like all the other nations, the request itself was the problem: a longing to trade the strange freedom of being God’s set-apart people for the ordinary security of power that looked like everyone else’s. God told Samuel as much: in asking, the people had not rejected the prophet but God himself, their true king. He let them have what they had set their hearts on.</p>
+
+<p>The demand for a king had a military context. The Philistines on the coastal plain were organised into a league and better armed; the text records that <a class="nref" href="#n-tx078a" data-n="tx078a">there was no blacksmith to be found throughout all the land of Israel</a>, so farmers went down to Philistine towns even to sharpen an axe. Samuel’s warning about “<a class="nref" href="#n-tx079a" data-n="tx079a">the ways of the king</a>” (your sons conscripted, your daughters taken into service, your fields tithed, yourselves his servants) was not pessimism but plain fact: it accurately describes how kingship worked in the city-states around them, as attested in their own administrative records. Israel asked for the ancient world’s standard equipment. Samuel told them the standard price.</p>
+
+<p>The issue was never kingship itself. God would go on to give David a throne, and Israel’s own law had already imagined <a class="nref" href="#n-tx080a" data-n="tx080a">a king who kept a copy of the covenant and read it daily</a>, standing under it like everyone else. What Samuel heard in the request was something older and smaller: a people wanting power they could see and count, a standing army and a face on the throne, instead of the God who had brought them out of Egypt without Israel lifting a sword. It was not the wish for order or defence that was wrong. It was the wish to be safe on the world’s terms, to trade a king they could not manage for one they could. The question beneath was the one every generation meets in its own form: when the pressure is real, what kind of power do people finally lean on?</p>
+
+<p>The first king looked the part. Saul stood a head taller than anyone else, and yet on the day he was to be presented to the nation, they found him hiding among the baggage. The man chosen to stand before the people could not bear to be seen. He began capably, with real victories behind him, but the failure that undid him was not a weakness of nerve. It was that he obeyed God halfway and called it obedience. Told to wait for Samuel, he grew anxious and offered the sacrifice himself, a king’s hands on a priest’s task; told to carry out a command in full, he kept back the parts that suited him and dressed up the remainder as devotion. Each time, he was moved by fear of the people in front of him, not by trust in the God above him. His image had outrun his faithfulness, and once that gap opens in a leader, the leadership becomes a performance.</p>
+
+<p>David, the next king, was chosen for his heart and not his height. He made Jerusalem his own city and brought the Ark of the covenant up into it. He danced before it without a king’s dignity, bringing the throne, the covenant, and the presence of God into one place.</p>
+
+<p>What set him apart was never that he was the better man. David fell and fell further than Saul ever had. From his roof he saw Bathsheba, another man’s wife; he took her, and when she conceived, he had her husband Uriah, one of his own loyal soldiers, set where the fighting was fiercest and left there to die: murder arranged at a distance, with a king’s deniability. What marked David out came afterwards. The prophet Nathan came to him with a story about a rich man who stole a poor man’s one beloved lamb, and when David burned with anger at the man in the tale, Nathan turned it on him: “You are the man.” David did not make excuses. He wrote his guilt down instead, in the prayer the tradition kept: “<a class="nref" href="#n-tx081a" data-n="tx081a">Have mercy on me, O God</a>, according to your steadfast love… For I know my transgressions, and my sin is ever before me.” Saul, caught out, protected his image; David, caught out, let the truth of what he had done stand uncovered before God. That is the hardest thing and the most honest. But it is not what secured the promise. <a class="nref" href="#n-tx219a" data-n="tx219a">The house God had sworn to David held</a>, not because David proved faithful, but because God was.</p>
+
+<p>Solomon, David’s son, built the Temple and was famed for his wisdom, yet his foreign marriages and the shrines he erected to their gods opened the door to the compromises that followed.</p>
+
+<p>Joshua had been counting them off on his fingers. “The bad one fails, and the good one fails too,” he said. “Even the one who danced in front of the Ark. It’s the skewed thing again, isn’t it. From the inside.” I told him that was the trouble exactly: not a run of poor kings, but a single fault running through all of them.</p>
+
+<h2 id="at-the-table" class="table">At the Table</h2>
+
+<p>Hamza put the impulse earlier than I had. “In the Quran it comes straight after the sea crossing, not centuries later,” he said. “Barely freed, Israel meets a people with idols and wants the same (<a class="nref" href="#n-tx083a" data-n="tx083a">Surah 7:138</a>). The God they were ready to trade away was the one who had just set them apart.” The Quran does tell a request for a king as well (<a class="ref" href="https://quran.com/2/246-247" target="_blank" rel="noopener">Surah 2:246–247</a>), but it tells it differently: the elders ask their prophet for a king so that they can fight in God’s cause, and the failure comes when the fighting is commanded and most of them turn away. Hamza carried the pattern into his own history. “Mecca before Islam was the same. Wealth without accountability. Power that eats people.”</p>
+
+<p>But when I set Solomon among the fallen, he corrected me. “Sulayman is a prophet with us, given wisdom, the speech of birds, the wind and the jinn at his command. And when people later charged him with sorcery and unbelief, the Quran cleared him by name: <a class="nref" href="#n-tx082a" data-n="tx082a">Solomon did not disbelieve</a>; it was the devils who disbelieved (<a class="ref" href="https://quran.com/2/102" target="_blank" rel="noopener">Surah 2:102</a>). The fault was theirs, not his.” It was the old divide, the one I first met at Yusuf’s torn shirt: <a class="nref" href="#n-tx220a" data-n="tx220a">his scripture guards</a> its prophets from the worst of the fall; mine sets it down in the open. Samuel and Kings had let Israel’s greatest king be a murderer and its wisest an idolater; the Quran would not. On idolatry, the two traditions stand close: both name it, and both send prophets against it. They part over how deep the damage runs and what it takes to heal, and that lies downstream.</p>
+
+<p>The prophets were not merely calling Israel to feel sorry but to remember and turn back to what they were. “That’s prophetic work in Islam too,” he agreed. “Not just belief: reform.”</p>
+<div class="box watch" id="watch"><h2>Watch</h2><ul><li><a href="https://bibleproject.com/videos/1-samuel" target="_blank" rel="noopener">1 Samuel</a></li><li><a href="https://youtube.com/watch?v=PFQmIgsHIhQ" target="_blank" rel="noopener">Why Prophets Sin in the Bible (Reynolds)</a></li></ul></div><div class="box" id="talk"><h2>Talk about it</h2><ol><li>The failure reaches even the priesthood, the office meant to hold steady when everything else drifted. What happens when the people responsible for faithfulness are the ones who fail first?</li><li>Hamza places Israel’s idolatry straight after the sea crossing rather than centuries later. Why might it matter, to him, that the failure comes that early?</li><li>Joshua, the author’s grandson, lands on “the skewed thing again … from the inside.” Do you agree that the fault runs through everyone, not just a run of bad leaders?</li></ol></div><details class="box notes-list"><summary><strong>Notes for this section</strong> (8)</summary><dl><dt id="n-tx078a">there was no blacksmith to be found throughout all the land of Israel</dt><dd><p>The specific detail is in 1 Samuel 13:19–22: “Now there was no
+blacksmith to be found throughout all the land of Israel; for the
+Philistines said, ‘The Hebrews must not make swords or spears for
+themselves’; so all the Israelites went down to the Philistines to
+sharpen their ploughshares, mattocks, axes, or sickles … So on the day
+of the battle neither sword nor spear was to be found in the possession
+of any of the people with Saul and Jonathan; but Saul and his son
+Jonathan had them.” Whether this represents a deliberate Philistine
+trade policy or simply Israel’s lag in adopting iron-working technology
+remains debated, but the military disadvantage the text describes is
+archaeologically plausible: iron-working spread unevenly in the Levant
+during the early Iron Age, and the older picture of a Philistine
+monopoly on iron has been questioned.</p>
+</dd><dt id="n-tx079a">the ways of the king</dt><dd><p>The warning in 1 Samuel 8:11–17, conscription of sons, requisition of
+daughters, tithing of fields and flocks, the people becoming servants,
+closely parallels the administrative structures documented in the
+archives of Ugarit and other Late Bronze Age city-states. Scholars have
+noted that Samuel is not constructing a worst case but describing
+standard palace economy: what a king required to maintain a standing
+army, a court and a building programme. The people asking for a king
+were not being warned about exceptional tyranny but about ordinary
+ancient politics.</p>
+</dd><dt id="n-tx080a">a king who kept a copy of the covenant and read it daily</dt><dd><p>The law of the king: Deuteronomy 17:14–20. Israel is permitted a
+king, but a bound one: he must not multiply horses, wives, or silver and
+gold, and he must write out his own copy of this law and read it all the
+days of his life, so that his heart is not lifted above his brothers.
+Kingship is allowed from the start, but placed under the covenant rather
+than over it. Kings records Solomon with great quantities of gold and
+horses from Egypt (1 Kings 10:14–29), and with seven hundred wives and
+three hundred concubines who turn his heart to other gods (11:1–8).
+Kings never cites Deuteronomy 17 by name, but the three excesses it
+records are the three the law forbids. The turned heart left a lasting
+mark: the high places he built for his wives’ gods, on the mountain
+facing Jerusalem, were still standing three centuries later, when Josiah
+defiled them (11:7–8; 2 Kings 23:13).</p>
+</dd><dt id="n-tx081a">Have mercy on me, O God</dt><dd><p>David’s adultery with Bathsheba and the killing of her husband Uriah
+are told in 2 Samuel 11; the prophet Nathan’s confrontation, with the
+parable of the poor man’s lamb and the verdict “You are the man,” in 2
+Samuel 12. The prayer is Psalm 51, headed in the tradition as David’s
+response: “Have mercy on me, O God, according to your steadfast love…
+For I know my transgressions, and my sin is ever before me” (51:1, 3).
+The contrast with Saul is the point: not that David sins less, but that
+he does not hide it. Chronicles, written after the exile, tells the
+siege of Rabbah without the Bathsheba episode (1 Chronicles 20:1–3,
+against 2 Samuel 11:1) and ends Solomon’s reign without his turning to
+other gods (2 Chronicles 9). It does not clear David entirely: it keeps
+his census (1 Chronicles 21) and has him told that he has shed too much
+blood to build the house (22:8).</p>
+</dd><dt id="n-tx219a">The house God had sworn to David held</dt><dd><p>2 Samuel 7:14–15: of David’s son God says, “I will not take my
+steadfast love from him, as I took it from Saul” (NRSV). The word is
+hesed, the covenant love of Chapter 15. The promise to the dynasty is
+unconditional, but the standing of each king is not, as 1 Kings 2:4 and
+9:4–7 make plain.</p>
+</dd><dt id="n-tx083a">Israel asks for idols: Surah 7:138</dt><dd><p>The Quranic account in Surah 7:138 (Sahih International) places the
+request for idols immediately after the sea crossing: “And We took the
+Children of Israel across the sea; then they came upon a people intent
+in devotion to [some] idols of theirs. They [the Children of Israel]
+said, ‘O Moses, make for us a god just as they have gods.’ He said,
+‘Indeed, you are a people behaving ignorantly.’” The sequence differs
+from the biblical narrative, where the golden calf incident (Exodus 32)
+comes after the giving of the law at Sinai; in the Quran’s telling the
+impulse to copy surrounding worship surfaces almost immediately upon
+deliverance. Hamza’s reading, that the pattern of longing for what
+others have runs deeper than the demand for a king, follows directly
+from this Quranic sequence. The Quran also has the calf after Moses’
+time on the mountain (7:148–152). It tells a request for a king as well
+(2:246–247): “Set up a king for us and we shall fight in God’s cause”
+(2:246, Abdel Haleem). Their prophet answers, “But could it be that you
+would not fight, if it were ordained for you?”, and when they are
+commanded to fight, “all but a few of them turned away”. They then
+object that Talut is not wealthy enough to be king (2:247, discussed in
+Chapter 19).</p>
+</dd><dt id="n-tx082a">Solomon did not disbelieve</dt><dd><p>In the Quran, Solomon is Sulayman, a prophet-king (Surah 27;
+21:78–82; 34:12–14; 38:30–40), famed for wisdom and given command of the
+wind, the jinn, and the speech of birds; the Queen of Sheba episode
+Hamza cites earlier belongs to his story (Surah 27:22–44). On the charge
+of sorcery and unbelief the Quran clears him by name (2:102: “It was not
+Solomon who disbelieved”, Sahih International).</p>
+</dd><dt id="n-tx220a">his scripture guards</dt><dd><p>Quran 38:21–26 (Abdel Haleem): two litigants climb into David’s
+private quarters, and one says, “He had ninety-nine ewes and I just the
+one” (38:23). David “realized that We had been testing him, so he asked
+his Lord for forgiveness, fell down on his knees, and repented” (38:24),
+and God says, “We forgave him” (38:25). The story echoes Nathan’s
+parable of the one ewe lamb, but the Quran does not mention Bathsheba or
+Uriah. Ibn Kathīr says that the commentators’ longer versions are
+“mostly based upon Isra’iliyat narrations”, and that “it is better to
+speak briefly of this story and refer knowledge of it to Allah.” Solomon
+too is tested: “We certainly tested Solomon, reducing him to a mere
+skeleton on his throne”, and he “turned to Us and prayed: ‘Lord forgive
+me!’” (38:34–35). So the Quran does not say that its prophets never err;
+it will not tell the fall in the form Samuel and Kings give it.</p>
+</dd></dl></details><div class="pn"><a href="chapter-19.html">&larr; When God&#x27;s People Forget</a><a href="chapter-21.html">A King who Won&#x27;t Fail &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx078a": ["there was no blacksmith to be found throughout all the land of Israel", "<p>The specific detail is in 1 Samuel 13:19–22: “Now there was no\nblacksmith to be found throughout all the land of Israel; for the\nPhilistines said, ‘The Hebrews must not make swords or spears for\nthemselves’; so all the Israelites went down to the Philistines to\nsharpen their ploughshares, mattocks, axes, or sickles … So on the day\nof the battle neither sword nor spear was to be found in the possession\nof any of the people with Saul and Jonathan; but Saul and his son\nJonathan had them.” Whether this represents a deliberate Philistine\ntrade policy or simply Israel’s lag in adopting iron-working technology\nremains debated, but the military disadvantage the text describes is\narchaeologically plausible: iron-working spread unevenly in the Levant\nduring the early Iron Age, and the older picture of a Philistine\nmonopoly on iron has been questioned.</p>\n"], "tx079a": ["the ways of the king", "<p>The warning in 1 Samuel 8:11–17, conscription of sons, requisition of\ndaughters, tithing of fields and flocks, the people becoming servants,\nclosely parallels the administrative structures documented in the\narchives of Ugarit and other Late Bronze Age city-states. Scholars have\nnoted that Samuel is not constructing a worst case but describing\nstandard palace economy: what a king required to maintain a standing\narmy, a court and a building programme. The people asking for a king\nwere not being warned about exceptional tyranny but about ordinary\nancient politics.</p>\n"], "tx080a": ["a king who kept a copy of the covenant and read it daily", "<p>The law of the king: Deuteronomy 17:14–20. Israel is permitted a\nking, but a bound one: he must not multiply horses, wives, or silver and\ngold, and he must write out his own copy of this law and read it all the\ndays of his life, so that his heart is not lifted above his brothers.\nKingship is allowed from the start, but placed under the covenant rather\nthan over it. Kings records Solomon with great quantities of gold and\nhorses from Egypt (1 Kings 10:14–29), and with seven hundred wives and\nthree hundred concubines who turn his heart to other gods (11:1–8).\nKings never cites Deuteronomy 17 by name, but the three excesses it\nrecords are the three the law forbids. The turned heart left a lasting\nmark: the high places he built for his wives’ gods, on the mountain\nfacing Jerusalem, were still standing three centuries later, when Josiah\ndefiled them (11:7–8; 2 Kings 23:13).</p>\n"], "tx081a": ["Have mercy on me, O God", "<p>David’s adultery with Bathsheba and the killing of her husband Uriah\nare told in 2 Samuel 11; the prophet Nathan’s confrontation, with the\nparable of the poor man’s lamb and the verdict “You are the man,” in 2\nSamuel 12. The prayer is Psalm 51, headed in the tradition as David’s\nresponse: “Have mercy on me, O God, according to your steadfast love…\nFor I know my transgressions, and my sin is ever before me” (51:1, 3).\nThe contrast with Saul is the point: not that David sins less, but that\nhe does not hide it. Chronicles, written after the exile, tells the\nsiege of Rabbah without the Bathsheba episode (1 Chronicles 20:1–3,\nagainst 2 Samuel 11:1) and ends Solomon’s reign without his turning to\nother gods (2 Chronicles 9). It does not clear David entirely: it keeps\nhis census (1 Chronicles 21) and has him told that he has shed too much\nblood to build the house (22:8).</p>\n"], "tx219a": ["The house God had sworn to David held", "<p>2 Samuel 7:14–15: of David’s son God says, “I will not take my\nsteadfast love from him, as I took it from Saul” (NRSV). The word is\nhesed, the covenant love of Chapter 15. The promise to the dynasty is\nunconditional, but the standing of each king is not, as 1 Kings 2:4 and\n9:4–7 make plain.</p>\n"], "tx083a": ["Israel asks for idols: Surah 7:138", "<p>The Quranic account in Surah 7:138 (Sahih International) places the\nrequest for idols immediately after the sea crossing: “And We took the\nChildren of Israel across the sea; then they came upon a people intent\nin devotion to [some] idols of theirs. They [the Children of Israel]\nsaid, ‘O Moses, make for us a god just as they have gods.’ He said,\n‘Indeed, you are a people behaving ignorantly.’” The sequence differs\nfrom the biblical narrative, where the golden calf incident (Exodus 32)\ncomes after the giving of the law at Sinai; in the Quran’s telling the\nimpulse to copy surrounding worship surfaces almost immediately upon\ndeliverance. Hamza’s reading, that the pattern of longing for what\nothers have runs deeper than the demand for a king, follows directly\nfrom this Quranic sequence. The Quran also has the calf after Moses’\ntime on the mountain (7:148–152). It tells a request for a king as well\n(2:246–247): “Set up a king for us and we shall fight in God’s cause”\n(2:246, Abdel Haleem). Their prophet answers, “But could it be that you\nwould not fight, if it were ordained for you?”, and when they are\ncommanded to fight, “all but a few of them turned away”. They then\nobject that Talut is not wealthy enough to be king (2:247, discussed in\nChapter 19).</p>\n"], "tx082a": ["Solomon did not disbelieve", "<p>In the Quran, Solomon is Sulayman, a prophet-king (Surah 27;\n21:78–82; 34:12–14; 38:30–40), famed for wisdom and given command of the\nwind, the jinn, and the speech of birds; the Queen of Sheba episode\nHamza cites earlier belongs to his story (Surah 27:22–44). On the charge\nof sorcery and unbelief the Quran clears him by name (2:102: “It was not\nSolomon who disbelieved”, Sahih International).</p>\n"], "tx220a": ["his scripture guards", "<p>Quran 38:21–26 (Abdel Haleem): two litigants climb into David’s\nprivate quarters, and one says, “He had ninety-nine ewes and I just the\none” (38:23). David “realized that We had been testing him, so he asked\nhis Lord for forgiveness, fell down on his knees, and repented” (38:24),\nand God says, “We forgave him” (38:25). The story echoes Nathan’s\nparable of the one ewe lamb, but the Quran does not mention Bathsheba or\nUriah. Ibn Kathīr says that the commentators’ longer versions are\n“mostly based upon Isra’iliyat narrations”, and that “it is better to\nspeak briefly of this story and refer knowledge of it to Allah.” Solomon\ntoo is tested: “We certainly tested Solomon, reducing him to a mere\nskeleton on his throne”, and he “turned to Us and prayed: ‘Lord forgive\nme!’” (38:34–35). So the Quran does not say that its prophets never err;\nit will not tell the fall in the form Samuel and Kings give it.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Where the Question Led · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>Where the Question Led</h1><p>A reader who has come this far may fairly ask where the river has brought us. Hamza and I began with much in common. We both hold that one Creator made the world and meant it, and spoke through Abraham, Moses, and a long line of prophets. We both hold that he is merciful. We read different scriptures, but the names are the same, and for years we have been arguing about what the one God is owed.</p>
+
+<p>When the conversation that gave rise to this book finally ran out of road, we had not solved anything. I want to be plain about that, because it is the truest thing I can say about it, and because a reader who has come this far deserves not to be flattered with a tidy ending the friendship itself never produced.</p>
+
+<p>Hamza said it first, when someone asked him what the point had been if we had not arrived anywhere. “We had gone right back to the beginning,” he said, “and we had not settled it.” We had not. He holds that God’s mercy reaches a person directly, needing no cross and no incarnation. He calls it mercy, and answers it with submission; I call it grace. I hold that Jesus is how God keeps his promises, and that God dealt with what is wrong in the world by entering it rather than stepping around it. In the end we did not believe the same thing, and I am not willing to pretend we did.</p>
+
+<p>Our disagreement about Jesus had a taproot, and it ran deeper than either of us first saw: down into what each of us thought a human being was. I had been taught that we are made in God’s image and that something went wrong at the root, so that we are, as Joshua once put it, skewed from the inside. Hamza does not start there. In Islam, a person is born with <a class="nref" href="#n-tx171a" data-n="tx171a">fiṭra</a>, an original orientation towards God; we forget, we drift, we choose badly, but we do not begin damaged. I start wounded, in other words, and he starts entrusted, and prone to forget. That is not a difference of emphasis. It changes how a person lives with himself, and it runs underneath the disagreement about Jesus rather than replacing it: what you take to be broken decides what you think a rescue would even be. Different diagnoses lead to different hopes. I have come to think that naming that honestly is worth more than any number of forced agreements laid over the top of it.</p>
+
+<p>The hardest stretch of the road was the one I chose myself. In Hamza’s kitchen I turned the method I use on the Bible onto the Quran, as scholars have turned it on the Bible for generations and as scholars, <a class="nref" href="#n-tx264a" data-n="tx264a">some of them Muslims</a>, are now turning it on the Quran. I knew it could divide us and might cost us our friendship. It did not, and not because Hamza agreed with me. He did not, and he said why. It was because, from the first, we had agreed to say where we differed and to go on sitting down together afterwards.</p>
+
+<p>And yet I do not want to leave the impression that the conversation was only a careful mapping of where two people cannot meet. Something else happened in it, and I am still working out how to describe it.</p>
+
+<p>I kept returning to the two travellers on the road from Jerusalem, who walked away from a hope that had collapsed, found a stranger beside them, and knew him only when the bread was broken and their eyes were opened. Genesis says the same words of the first meal, the fruit in Eden: <a class="nref" href="#n-tx155a" data-n="tx155a">their eyes were opened</a>. The first eyes to open in the story saw shame. These saw him. The revelation, when it came, arrived as a relationship. I do not think that is incidental to what this book is about. When everything you thought you understood falls apart, the story’s instruction is almost embarrassingly simple. Keep walking. And notice who is walking with you.</p>
+
+<p>There is one more thing, and it is Joshua’s, because his question began all this, and his answer is one the book was never going to be able to give.</p>
+
+<p>He had kept his own counsel through most of it. Twice I had watched him work something out and decide not to say it: once when Hamza and I had finished with the empty tomb, and again at the very end, in the kitchen, when he turned something over, said nothing, and reached past us to turn off the light. I did not push him. It was his to carry.</p>
+
+<p>He told me a long while later, on no particular occasion, both of us busy with something else. When he was younger, he said, he had thought the whole thing was a problem the two of us were meant to settle for him: that if we argued it out long enough, one of us would win, and he could take the winner’s side and be finished with it. Somewhere along the river, he had worked out that it did not work that way. Nobody was going to hand him the answer already settled. The question I had first heard him ask on the tramway, a boy wanting to know why God could not just forgive, had turned out to be his to answer and no one else’s, and it would not answer itself while he waited for it to. He said he knew what it was to hand in an answer that was not his own, and that he would not do it with this one.</p>
+
+<p>I asked him whether he had answered it. He reminded me of the Arbroath cliffs: he had not wanted a faith second-hand, and he would not be talked into anyone else’s without evidence either. Well, he said, the evidence had been laid out, the whole length of the river, and he had weighed it for himself. He had weighed it and was leaning where I lean. He said it the way you mention something he had lived with for some time, without drama, and he did not call it a finish. He had watched two men who thought the world of each other disagree about the deepest thing there is, for years, and neither go cold nor give in. If they could live that honestly inside the question, he said, he could live that honestly inside an answer: a journey, kept <a class="nref" href="#n-tx265a" data-n="tx265a">the way allegiance is kept</a>, by walking. The choice was his. He had not made it in a hurry, and I do not believe he has made it badly.</p>
+
+<p>Some questions are left open on purpose, because they are not mine to close. The first is Joshua’s: can God simply forgive, or does forgiveness cost something? Hamza and I answer it differently, and a reader may answer it differently again. The second is whether a text read honestly in its own world gets deeper, as I found it did with the Bible. The third is what it takes to go on sitting down with someone who holds the opposite answer to the first. I do not believe any of the three can be answered in a sentence.</p>
+
+<p>In this book, I have tried to honour two things at once: the differences and the friendship, because I do not believe you can have one honestly without the other. To soften the differences would mean lying about my friend’s faith and my own. To let the differences end the friendship would be to disbelieve everything I have written about a God who does not walk away. So I have set the two accounts side by side, each in its own voice, with the disagreements left standing, as an act of friendship, not in spite of it.</p>
+
+<p>This comes at a cost, and I should admit it before closing. Questions like the ones in this book do not stay in the seminar room. They reach into families and friendships and the ordinary places where people have to keep living next to one another after the conversation is over. Hamza knew that better than I did. “What I believed held when it mattered,” he said near the end. “No blurred lines. But plenty of blessings when we served.” I believed him. Both parts.</p>
+
+<p>That I can write a book like this, stating where I think my friend is wrong about the thing that matters most, and still call him my friend, and trust that he would say the same of me, is not a footnote to the argument. It is the argument.</p>
+
+<p>We did not agree. We are still friends, and the kettle is on.</p>
+<div class="box" id="talk"><h2>Talk about it</h2><ol><li>“We had gone right back to the beginning, and we had not settled it,” Hamza says. Does an honest disagreement, held this long and this carefully, count as a kind of success?</li><li>Joshua concludes that the choice was his to make, and that he made it by weighing the evidence for himself, the way he had watched his grandfather and Hamza do. What did the book give him that a settled answer, handed down, could not have?</li><li>The author leaves three questions open on purpose. Which one is yours?</li></ol></div><details class="box notes-list"><summary><strong>Notes for this section</strong> (4)</summary><dl><dt id="n-tx171a">fiṭra</dt><dd><p>See the note on “fiṭra” at Chapter 3, where the term first appears,
+and the Chapter 31 note on “the religion of the original human
+constitution” (Quran 30:30; 21:25).</p>
+</dd><dt id="n-tx264a">some of them Muslims</dt><dd><p>Muslim scholars who read the Quran with historical and literary
+methods include Nasr Hamid Abu Zayd, Rethinking the Qur’an: Towards a
+Humanistic Hermeneutics; Fazlur Rahman, Major Themes of the Qur’an; and
+Abdullah Saeed, Reading the Qur’an in the Twenty-First Century: A
+Contextualist Approach. They do not agree with one another, and some
+have been sharply criticised by other Muslims. Hamza’s own response is
+given in Reading a Friend’s Book.</p>
+</dd><dt id="n-tx155a">their eyes were opened</dt><dd><p>The Greek of Luke 24:31, diēnoichthēsan de autōn hoi ophthalmoi
+(“their eyes were opened”), reproduces almost exactly the language of
+the Septuagint at Genesis 3:7: diēnoichthēsan hoi ophthalmoi tōn duo
+(“the eyes of both of them were opened”). The verbal echo may be
+deliberate in Luke, but the evidence is not conclusive, since Luke uses
+the same verb elsewhere, for the opening of the scriptures and of the
+disciples’ minds (24:32, 24:45). The first eyes to open in Scripture see
+shame and reach for covering; the last eyes to open in Luke’s Gospel see
+Jesus, and the two disciples return to Jerusalem with news rather than
+hiding. The story that began with eyes opening to failure ends with eyes
+opening to recognition. <strong>The Emmaus story is told in The Question
+Gathers a Community; see</strong> <strong>the note on “two people
+walking away from Jerusalem”.</strong></p>
+</dd><dt id="n-tx265a">the way allegiance is kept</dt><dd><p>See the note on “allegiance” at Chapter 8, where the Greek word
+usually translated “faith” is discussed. Joshua’s picture is of
+allegiance as a loyalty kept day by day, not a single decision made
+once.</p>
+</dd></dl></details><div class="pn"><a href="the-same-foodbank.html">&larr; The Same Foodbank</a><a href="acknowledgements.html">Acknowledgements &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx171a": ["fiṭra", "<p>See the note on “fiṭra” at Chapter 3, where the term first appears,\nand the Chapter 31 note on “the religion of the original human\nconstitution” (Quran 30:30; 21:25).</p>\n"], "tx264a": ["some of them Muslims", "<p>Muslim scholars who read the Quran with historical and literary\nmethods include Nasr Hamid Abu Zayd, Rethinking the Qur’an: Towards a\nHumanistic Hermeneutics; Fazlur Rahman, Major Themes of the Qur’an; and\nAbdullah Saeed, Reading the Qur’an in the Twenty-First Century: A\nContextualist Approach. They do not agree with one another, and some\nhave been sharply criticised by other Muslims. Hamza’s own response is\ngiven in Reading a Friend’s Book.</p>\n"], "tx155a": ["their eyes were opened", "<p>The Greek of Luke 24:31, diēnoichthēsan de autōn hoi ophthalmoi\n(“their eyes were opened”), reproduces almost exactly the language of\nthe Septuagint at Genesis 3:7: diēnoichthēsan hoi ophthalmoi tōn duo\n(“the eyes of both of them were opened”). The verbal echo may be\ndeliberate in Luke, but the evidence is not conclusive, since Luke uses\nthe same verb elsewhere, for the opening of the scriptures and of the\ndisciples’ minds (24:32, 24:45). The first eyes to open in Scripture see\nshame and reach for covering; the last eyes to open in Luke’s Gospel see\nJesus, and the two disciples return to Jerusalem with news rather than\nhiding. The story that began with eyes opening to failure ends with eyes\nopening to recognition. <strong>The Emmaus story is told in The Question\nGathers a Community; see</strong> <strong>the note on “two people\nwalking away from Jerusalem”.</strong></p>\n"], "tx265a": ["the way allegiance is kept", "<p>See the note on “allegiance” at Chapter 8, where the Greek word\nusually translated “faith” is discussed. Joshua’s picture is of\nallegiance as a loyalty kept day by day, not a single decision made\nonce.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>

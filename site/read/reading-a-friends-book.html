@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Reading a Friend&#x27;s Book · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>Reading a Friend&#x27;s Book</h1><p>We left the water when the light began to go and went back to Hamza’s house, where he put the kettle on. By then the story I had set out to tell was finished. We had followed the river from the first morning of the world to the place where it widens and loses its banks and becomes the sea, and there was nothing after that to add. Joshua had heard the whole of it. Hamza had walked its length beside us, saying yes where he could and marking, without heat, the places where he could not. It was late in the evening. The tea in front of us had gone cold twice and been filled again, and the kitchen had taken on the stillness a room reaches when the talking has done its work.</p>
+
+<p>There was one more thing I meant to do, and I should say whose idea it was: mine alone. Nobody asked me for it, not Hamza, not any of the friends he is drawn from. For a whole book, I had taken my own scripture and set it back down inside the world it was first spoken into: the Babylon behind the first chapter, the older flood under Noah’s, the treaty-form behind Sinai. Reading that way had frightened me once; in my first years of it, it felt like pulling the floor out from under the text. In fact, I could now see who the text was first spoken to, and why it said what it said. What I meant to do now was turn the same reading, for a few pages, onto the Quran, and I knew what it would cost to do it uninvited. It is one thing to open up your own inheritance at the table. It is another to take the same instrument to a friend’s. I have done it anyway, because the alternative seemed worse. A book that asks hard questions of its own scripture chapter after chapter and then goes quiet at the door of the other man’s would not be even-handed. It would be condescending, as if my friend’s scripture could not bear what mine could.</p>
+
+<p>And the scrutiny is coming whether I take part or not. It came to the Bible two or three centuries ago, and generations of Christians met it with the fear I had: that the criticism would take the scripture away from them. This book is one reader’s evidence of what actually happened: that a text read honestly in its own world got deeper. The same scholarship has now reached the Quran, serious and respectful work, easier to find every year, some of it by Muslims; a reader who wants to see it will find the names at the back. What follows is the shape of what it shows, tried out on the stories Hamza and I already shared. Historical method can show what a text was speaking into. It cannot show whether God was speaking, and that is as true of the Bible as of the Quran; I claim no more for it in either case.</p>
+
+<p>Joshua, who had hardly spoken for an hour, said, “How would you even start?”</p>
+
+<p>I started where Hamza himself had started us, months before, with a bird. Early on he had reminded me that the Quran tells the story of the first murder with a detail the Bible does not carry: after Cain has killed his brother and stands there not knowing what to do with the body, God sends <a class="nref" href="#n-tx146a" data-n="tx146a">a raven</a>, scratching at the ground, to show him how to bury it. What struck me even then was how the Quran told it, as if it were handed to people who already held the outline. And straight after the raven comes a line that was old before the Quran spoke it: that whoever takes one life, it is as if he had killed all of humanity, and <a class="nref" href="#n-tx147a" data-n="tx147a">whoever saves one life</a>, it is as if he had saved all of humanity. The rabbis had written almost exactly that, centuries earlier. The Quran does not name them, but it does not offer the saying as new: it gives it as something decreed to the Children of Israel (<a class="ref" href="https://quran.com/5/32" target="_blank" rel="noopener">Surah 5:32</a>), and says it the way you say a thing the whole room already believes.</p>
+
+<p>“That is the centre of it,” Hamza said. “We were never alone in the desert with an empty page. The stories were already in the room.” Then he raised a hand, as if to keep me from agreeing too quickly. “But do not make it sound as though we half-heard these stories and wrote them down by accident. The Quran knows them exactly. Where it keeps a thing, it keeps it on purpose. Where it changes a thing, it changes it on purpose. It is answering.”</p>
+
+<p>So we kept going. There is a long passage in the Quran about a group of <a class="nref" href="#n-tx148a" data-n="tx148a">young men who hide in a cave and fall asleep</a> and wake, by God’s mercy, a great many years later, with the world changed around them. It was a Christian story long before it was a Quranic one, sleepers who escaped an emperor’s persecution and woke under a Christian sky, a tale told and retold across the eastern churches and carried in at least one Syriac sermon about a century before the Quran. Even the dog stretched at the entrance of the cave in the Quranic account (<a class="ref" href="https://quran.com/18/18" target="_blank" rel="noopener">Surah 18:18</a>) has a Christian counterpart, for a sixth-century traveller, Theodosius, describes a dog at the sleepers’ feet. And the Quran does not tell it as if making an introduction. When it reaches the argument the listeners are already having, whether there were three of them or five or seven, it refuses to settle the count: “My Lord is most knowing of their number” (<a class="ref" href="https://quran.com/18/22" target="_blank" rel="noopener">Surah 18:22</a>, Sahih International). You do not arbitrate a quarrel for people who have never heard the thing quarrelled over.</p>
+
+<p>And there is Mary. The Quran gives her a chapter under her own name, and she is the only woman it names. Its account of her birth and upbringing in the sanctuary (<a class="ref" href="https://quran.com/3/35-44" target="_blank" rel="noopener">Surah 3:35–44</a>) follows the outline of the Protevangelium of James, a Christian infancy gospel of the second century, and it speaks to hearers who are assumed to know that outline. At the birth of her son she labours alone and afraid under a palm tree, and she is told to shake the trunk of the palm, and ripe dates fall to her. None of that is in Matthew or Luke. <a class="nref" href="#n-tx149a" data-n="tx149a">The palm belongs to a Christian story that survives in the Gospel of Pseudo-Matthew</a>, but in a different scene: the flight into Egypt, years after the birth, when a tree is said to bend its fruit down to the tired family on the road. That gospel is usually dated after the Quran, so it cannot be the Quran’s source. The likelier explanation is older popular lore, known to both, of a birth beside a palm.</p>
+
+<p>The same deliberateness runs through the rest. The infant speaks from the cradle to clear his mother of the shame the neighbours are gathering to throw. The child takes clay, shapes a bird, breathes, and it lives, a wonder the old Christian stories also told of him. But the Quran adds a phrase those stories do not carry: <a class="nref" href="#n-tx150a" data-n="tx150a">he does it by God’s permission</a>. The miracle is kept, and the boy is lifted out from under it; the power is handed upward, to the One who permits it. So the Quran gathers all the tenderness those stories pressed onto the mother and her son, and turns it, with great firmness, away from the single claim the Gospels strained toward. The boy who makes the bird live is a prophet, a sign, a servant honoured above almost all. In the Quran, he is not the Son.</p>
+
+<p>Joshua set down the spoon he had been turning. “So did Muhammad just hear all these and write them in? Is that what you’re both saying?”</p>
+
+<p>It was the question the whole evening had been walking towards, and I was glad it came from him, because it meant Hamza was the one who could answer it.</p>
+
+<p>“You are asking whether my book is built out of other people’s books,” Hamza said. He did not seem stung. “So let me tell you what the Quran says about itself. It says <a class="nref" href="#n-tx151a" data-n="tx151a">it comes confirming what was before it</a>. It knows the Torah and the Gospel, and it guards what was true in them. The conversation you have been hearing all night is what my scripture says it is doing, out loud, on its own first page. It speaks to people who hold the earlier word, and it tells them: this is that same God, saying it again, and saying it clear. And I would add this. The Quran says of its own stories that they are news of the unseen, min anbāʾ al-ghayb (<a class="ref" href="https://quran.com/3/44" target="_blank" rel="noopener">Surah 3:44</a>; 11:49; 12:102), given to the Prophet by revelation and not picked up from anyone. The parallels are real. They are the same truth told twice.”</p>
+
+<p>What struck me, listening, was that the confirming and the changing were one motion. The Quran does not lay the older stories beside its own and call them equal. It takes them up and re-cuts them to a single pattern, and it calls the re-cutting confirmation. It confirms a scripture it is, in the same breath, rewriting. I had set out hoping to find either plain agreement or plain borrowing, and it was neither. It was a reading: close, deliberate, and anything but neutral. Scholars differ on how closely the Quran knew the biblical text itself, as against the sermons and retellings through which its first hearers met these stories. The shared room would never give me what I had first hoped for. It was going to show me two careful readers of the same page, disagreeing. And there, I told Joshua, was the thing I had not expected when I began pulling at these threads. I had spent a whole book doing exactly this to my own faith and finding that it gave me depth. Christians do not say the Word of God came down on a cloud, washed clean of the world. We say he was <a class="nref" href="#n-tx152a" data-n="tx152a">born to one frightened woman in one occupied province</a>, that he learned a trade and spoke a local dialect and told his parables in the shapes the neighbours already used, the buried treasure and the lost coin and the landlord who goes away. We do not think the particularity is a flaw in the revelation. We think the particularity is the revelation. So when Hamza tells me his scripture came down into a room that already held the stories, I am the last person who should call that a scandal. Hamza says that God’s word came into a particular place, a particular language, and a particular people. I have said the same of mine all through this book. Christians then go one step further: not only God’s word, but God himself came into the world as one person, in one place, and at one time.</p>
+
+<p>That is also where the Trinity belongs in this book. Christians did not begin with a theory about God’s inner life and then look for scripture to fit it. The first Christians were Jews, for whom the confession that the Lord is one was the centre of everything (<a class="ref" href="https://www.biblegateway.com/passage/?search=Deuteronomy+6:4&amp;version=NRSVA" target="_blank" rel="noopener">Deuteronomy 6:4</a>). They found themselves praying to Jesus, baptising in his name, and speaking of him in words their scriptures kept for God alone, and they went on saying that God is one. Scholars have described what they did as including Jesus in <a class="nref" href="#n-tx168a" data-n="tx168a">the identity of the one God of Israel</a>, and have traced the devotion to Jesus back to the first Christian generation. Paul shows it early: in <a class="ref" href="https://www.biblegateway.com/passage/?search=1+Corinthians+8:6&amp;version=NRSVA" target="_blank" rel="noopener">1 Corinthians 8:6</a> he takes the declaration that God is one and puts Jesus inside it, one God the Father and one Lord Jesus Christ. The fourth-century councils later gave the experience its technical grammar, one being in three persons, to guard it against two ways of losing it: making Jesus less than God, or making the three into masks of one. Hamza has heard this many times and does not accept it; for him the Quran’s command not to say “Three” (<a class="ref" href="https://quran.com/4/171" target="_blank" rel="noopener">Surah 4:171</a>) settles the matter. I can only say what Christians mean by it: a way of saying who they found God to be, with his oneness left whole.</p>
+
+<p>“But understand,” Hamza said, “I do not hold only the confirming.” He had both hands around the cold cup now. “I also hold that <a class="nref" href="#n-tx153a" data-n="tx153a">the earlier word was bent in the keeping of it</a>, copied wrong, weighted wrong, remembered to suit us. So the Quran comes to do two things at once. To confirm what stayed true, and to set straight what had leaned. That is a harder thing to carry than borrowing would be. Borrowing would let me off lightly. I am not let off.”</p>
+
+<p>And that is the point at which the shared room stops being a comfort and becomes the most honest thing in the book.</p>
+
+<p>Because Hamza and I are not standing in two sealed worlds, calling across the dark between them. We are standing in one room. We have the same desert behind us and the same handful of names, Adam and Abraham and Moses and Mary and Jesus, and the same long argument about the one God and what he is owed. We share the vocabulary down to its roots; <a class="nref" href="#n-tx154a" data-n="tx154a">some of the very words Hamza praises God with</a> were already on Arabian tongues, praising that same God, before either of our scriptures was written down. And in that one room, holding nearly all of it in common, he says transcendence where I say incarnation. He says a God too high and too holy to step inside what he has made; I say a God whose holiness was shown most fully by stepping in. He keeps the cross at a distance out of reverence, refusing to let such a death touch a prophet of God; I keep the cross at the centre, because I believe it is where God did his deepest work.</p>
+
+<p>The nearer we stand, the plainer the parting. That is what the shared room is for. It does not blur the difference between us. It is the light by which you finally see where the difference falls: not at the edges, where strangers disagree about everything, but at the centre, where two people who hold almost all of it together come up against the one thing they cannot both be right about.</p>
+
+<p>Hamza stood and began stacking the cups, the small domestic ritual that ends every long talk in that house. Joshua was looking past the table at nothing, turning over something he was not ready to say. All evening we had been prising open the rooms our scriptures were first spoken into, and we came to rest in the plainest of them: this kitchen, this hour, and the one name we could not say the same way. Neither of us reached for a last word to soften it; there was not one. Then Hamza carried the cups to the sink, and I dried them, and Joshua reached over and turned off the light.</p>
+<div class="box" id="talk"><h2>Talk about it</h2><ol><li>The author turns the same historical reading he has used on his own scripture onto the Quran, and says he knew what it would cost to do it uninvited. Was he right to go ahead?</li><li>Hamza holds that the Quran confirms what came before it and also corrects it. Can an account of a shared inheritance be fair to both sides if it never uses the word “corrects”?</li></ol></div><details class="box notes-list"><summary><strong>Notes for this section</strong> (10)</summary><dl><dt id="n-tx146a">a raven ... to show him how to bury it</dt><dd><p>Quran 5:31 (ghurāb, “raven” in Abdel Haleem, “crow” in Sahih
+International). See the note at Chapter 5 (The First City and the
+Flood). In the Jewish midrash Pirqe de-Rabbi Eliezer (ch. 21) a raven
+teaches Adam to bury the body of Abel. That work is usually dated to the
+eighth or ninth century, after the Quran, so it shows a motif in Jewish
+circulation, not the Quran’s source. The Quran gives the lesson to Cain.
+The telling assumes the outline is already known; whether the change of
+figure is deliberate cannot be proved.</p>
+</dd><dt id="n-tx147a">whoever saves one life ... saved all of humanity</dt><dd><p>Quran 5:32. The saying stands close to the Mishnah, Sanhedrin 4:5,
+which says in substance that whoever destroys a single soul is counted
+as having destroyed a whole world, and whoever saves a single soul as
+having saved a whole world; some witnesses add “of Israel” after “soul”.
+The Quran presents the principle as a decree to the Children of Israel
+(“Because of that, We decreed upon the Children of Israel…”, 5:32, Sahih
+International) and names no rabbi or text. The Mishnah is some four
+centuries older than the Quran.</p>
+</dd><dt id="n-tx148a">young men who hide in a cave and fall asleep</dt><dd><p>Quran 18:9–26, the Companions of the Cave. The legend of the Sleepers
+of Ephesus was widespread in the eastern churches and survives in a
+Syriac homily of Jacob of Serugh (d. 521), among other tellings. “My
+Lord is most knowing of their number” (18:22, Sahih International). The
+dog appears in 18:18: “with their dog stretching out its forelegs at the
+entrance” (Abdel Haleem). Reynolds links it to the watcher who guards
+the sleepers in Jacob of Serugh’s version, and notes that the
+sixth-century traveller Theodosius describes a dog at their feet
+(Reynolds, “A Dog, a Donkey, and an Ant”, citing Theodosius).</p>
+</dd><dt id="n-tx149a">The palm belongs to a Christian story ... a different scene in it</dt><dd><p>Mary’s sura is Quran 19 (Maryam); the palm and the dates, 19:23–26;
+the infant speaking from the cradle, 19:29–33. The palm-and-dates
+miracle has its closest parallel in the flight into Egypt in the Gospel
+of Pseudo-Matthew, where a palm bends to feed the holy family on the
+road; the Quran sets it at the birth. Pseudo-Matthew is a Latin
+compilation usually dated to the eighth or ninth century, so it cannot
+be the Quran’s source. Suleiman A. Mourad argues that both versions go
+back to older popular lore, ultimately the Greek story of Leto giving
+birth to Apollo beside a palm on Delos, and that the Pseudo-Matthew
+version is the later reworking (Mourad, “From Hellenism to Christianity
+and Islam”). Mary’s birth and upbringing, Quran 3:35–44, follow the
+outline of the Protevangelium of James, usually dated to the later
+second century; a parallel noted in Reynolds, The Qur’an and Its
+Biblical Subtext. Verse 3:44 tells the Prophet, “you were not present
+among them when they cast lots to see which of them should take charge
+of Mary” (Abdel Haleem), and calls the account “news of the unseen”
+(Sahih International); Hamza cites that phrase later in this chapter.
+The clay bird is told in the Infancy Gospel of Thomas, an early infancy
+tradition that circulated outside the canon. Speech from the cradle
+appears in the Arabic Infancy Gospel, whose date is disputed. The point
+is deliberate reworking, not loose recollection.</p>
+</dd><dt id="n-tx150a">he does it by God&#x27;s permission</dt><dd><p>The boy forming a living bird from clay is told in the Infancy Gospel
+of Thomas; the Quran keeps the miracle and adds the qualifier “by God’s
+permission” (bi-idhni llāh, Quran 3:49; in God’s own words at 5:110,
+bi-idhnī, “by My leave”), referring the power to God and away from the
+child, a single phrase carrying the chapter’s theological work.</p>
+</dd><dt id="n-tx151a">it comes confirming what was before it</dt><dd><p>Quran 3:3 and 5:48, where the Quran describes itself as confirming
+(muṣaddiq) the earlier scripture and a guardian (muhaymin) over it. The
+Quran’s reading as standing in continuity with the Torah and the Gospel
+is the scripture’s own self-description (tasdīq), not a frame imposed
+from outside.</p>
+</dd><dt id="n-tx152a">born to one frightened woman in one occupied province</dt><dd><p>The parallel the narrator draws: that Christians locate the Word of
+God in a fully particular first-century setting and do not take the
+particularity to lessen it, is offered as a mirror, not as a claim that
+the two scriptures stand or fall in the same way.</p>
+</dd><dt id="n-tx168a">the identity of the one God of Israel</dt><dd><p>Richard Bauckham, God Crucified: Monotheism and Christology in the
+New Testament and Jesus and the God of Israel, argues that the earliest
+Christians included Jesus in the unique identity of the one God of
+Israel; they did not treat him as a second divine being beside that God.
+His central text is 1 Corinthians 8:6, which he reads as dividing the
+Shema (Deuteronomy 6:4) so that “one God, the Father” and “one Lord,
+Jesus Christ” are both held within it. Larry W. Hurtado, Lord Jesus
+Christ: Devotion to Jesus in Earliest Christianity, documents the
+devotion: prayer to Jesus (Acts 7:59), baptism in his name (Acts 2:38),
+the invocation maranatha (1 Corinthians 16:22), and hymns such as
+Philippians 2:6–11. The councils are Nicaea (325) and Constantinople
+(381). For the Quranic objection see 4:171 (“do not say, ‘Three’”, Sahih
+International) and 5:73; whether those verses address the doctrine as
+Christians state it is a question on which scholars differ (see the
+Chapter 26 note on tawḥīd).</p>
+</dd><dt id="n-tx153a">the earlier word was bent in the keeping of it</dt><dd><p>The doctrine of taḥrīf, the charge that the earlier scriptures were
+altered. The Quran speaks of some who distort the word of God in 2:75,
+4:46, 5:13 and 5:41; the Abdel Haleem translation renders three of these
+(4:46, 5:13, 5:41) as “distort the meaning”, a translator’s choice that
+already takes a side. Whether the verses describe a change to the text
+or a misreading of its meaning has been debated since the early
+centuries of Islam. See Gabriel Said Reynolds, “On the Qurʾanic
+Accusation of Scriptural Falsification (taḥrīf) and Christian
+Anti-Jewish Polemic.” Hamza holds correction and confirmation together;
+his “copied wrong, weighted wrong” touches both forms, and Chapter 31
+leaves open which he holds.</p>
+</dd><dt id="n-tx154a">some of the very words Hamza praises God with</dt><dd><p>the divine name al-Raḥmān is attested in pre-Islamic Arabian
+monotheist usage, and part of the Quran’s religious vocabulary (masjid,
+qurbān, furqān, sakīna) has roots in Aramaic and Syriac. The point is a
+shared late-antique religious language, not the derivation of one text
+from another. On Reynolds’s account the relationship is not a vague oral
+inheritance but a learned engagement: the Quran presumes a hearer who
+already holds the biblical tradition in detail, and reworks it with
+intention: the “biblical subtext” described by Gabriel Said Reynolds.
+The scholarship that reads the Quran as a coherent late-antique text in
+conversation with biblical and Syriac tradition includes Reynolds,
+Angelika Neuwirth, Nicolai Sinai, and Ahmad al-Jallad; for a more
+revisionist account, Stephen Shoemaker. Muslim scholars who read the
+Qur’an in its historical setting include Fazlur Rahman and Abdullah
+Saeed.</p>
+</dd></dl></details><div class="pn"><a href="chapter-32.html">&larr; The Open Water</a><a href="the-same-foodbank.html">The Same Foodbank &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx146a": ["a raven ... to show him how to bury it", "<p>Quran 5:31 (ghurāb, “raven” in Abdel Haleem, “crow” in Sahih\nInternational). See the note at Chapter 5 (The First City and the\nFlood). In the Jewish midrash Pirqe de-Rabbi Eliezer (ch. 21) a raven\nteaches Adam to bury the body of Abel. That work is usually dated to the\neighth or ninth century, after the Quran, so it shows a motif in Jewish\ncirculation, not the Quran’s source. The Quran gives the lesson to Cain.\nThe telling assumes the outline is already known; whether the change of\nfigure is deliberate cannot be proved.</p>\n"], "tx147a": ["whoever saves one life ... saved all of humanity", "<p>Quran 5:32. The saying stands close to the Mishnah, Sanhedrin 4:5,\nwhich says in substance that whoever destroys a single soul is counted\nas having destroyed a whole world, and whoever saves a single soul as\nhaving saved a whole world; some witnesses add “of Israel” after “soul”.\nThe Quran presents the principle as a decree to the Children of Israel\n(“Because of that, We decreed upon the Children of Israel…”, 5:32, Sahih\nInternational) and names no rabbi or text. The Mishnah is some four\ncenturies older than the Quran.</p>\n"], "tx148a": ["young men who hide in a cave and fall asleep", "<p>Quran 18:9–26, the Companions of the Cave. The legend of the Sleepers\nof Ephesus was widespread in the eastern churches and survives in a\nSyriac homily of Jacob of Serugh (d. 521), among other tellings. “My\nLord is most knowing of their number” (18:22, Sahih International). The\ndog appears in 18:18: “with their dog stretching out its forelegs at the\nentrance” (Abdel Haleem). Reynolds links it to the watcher who guards\nthe sleepers in Jacob of Serugh’s version, and notes that the\nsixth-century traveller Theodosius describes a dog at their feet\n(Reynolds, “A Dog, a Donkey, and an Ant”, citing Theodosius).</p>\n"], "tx149a": ["The palm belongs to a Christian story ... a different scene in it", "<p>Mary’s sura is Quran 19 (Maryam); the palm and the dates, 19:23–26;\nthe infant speaking from the cradle, 19:29–33. The palm-and-dates\nmiracle has its closest parallel in the flight into Egypt in the Gospel\nof Pseudo-Matthew, where a palm bends to feed the holy family on the\nroad; the Quran sets it at the birth. Pseudo-Matthew is a Latin\ncompilation usually dated to the eighth or ninth century, so it cannot\nbe the Quran’s source. Suleiman A. Mourad argues that both versions go\nback to older popular lore, ultimately the Greek story of Leto giving\nbirth to Apollo beside a palm on Delos, and that the Pseudo-Matthew\nversion is the later reworking (Mourad, “From Hellenism to Christianity\nand Islam”). Mary’s birth and upbringing, Quran 3:35–44, follow the\noutline of the Protevangelium of James, usually dated to the later\nsecond century; a parallel noted in Reynolds, The Qur’an and Its\nBiblical Subtext. Verse 3:44 tells the Prophet, “you were not present\namong them when they cast lots to see which of them should take charge\nof Mary” (Abdel Haleem), and calls the account “news of the unseen”\n(Sahih International); Hamza cites that phrase later in this chapter.\nThe clay bird is told in the Infancy Gospel of Thomas, an early infancy\ntradition that circulated outside the canon. Speech from the cradle\nappears in the Arabic Infancy Gospel, whose date is disputed. The point\nis deliberate reworking, not loose recollection.</p>\n"], "tx150a": ["he does it by God's permission", "<p>The boy forming a living bird from clay is told in the Infancy Gospel\nof Thomas; the Quran keeps the miracle and adds the qualifier “by God’s\npermission” (bi-idhni llāh, Quran 3:49; in God’s own words at 5:110,\nbi-idhnī, “by My leave”), referring the power to God and away from the\nchild, a single phrase carrying the chapter’s theological work.</p>\n"], "tx151a": ["it comes confirming what was before it", "<p>Quran 3:3 and 5:48, where the Quran describes itself as confirming\n(muṣaddiq) the earlier scripture and a guardian (muhaymin) over it. The\nQuran’s reading as standing in continuity with the Torah and the Gospel\nis the scripture’s own self-description (tasdīq), not a frame imposed\nfrom outside.</p>\n"], "tx152a": ["born to one frightened woman in one occupied province", "<p>The parallel the narrator draws: that Christians locate the Word of\nGod in a fully particular first-century setting and do not take the\nparticularity to lessen it, is offered as a mirror, not as a claim that\nthe two scriptures stand or fall in the same way.</p>\n"], "tx168a": ["the identity of the one God of Israel", "<p>Richard Bauckham, God Crucified: Monotheism and Christology in the\nNew Testament and Jesus and the God of Israel, argues that the earliest\nChristians included Jesus in the unique identity of the one God of\nIsrael; they did not treat him as a second divine being beside that God.\nHis central text is 1 Corinthians 8:6, which he reads as dividing the\nShema (Deuteronomy 6:4) so that “one God, the Father” and “one Lord,\nJesus Christ” are both held within it. Larry W. Hurtado, Lord Jesus\nChrist: Devotion to Jesus in Earliest Christianity, documents the\ndevotion: prayer to Jesus (Acts 7:59), baptism in his name (Acts 2:38),\nthe invocation maranatha (1 Corinthians 16:22), and hymns such as\nPhilippians 2:6–11. The councils are Nicaea (325) and Constantinople\n(381). For the Quranic objection see 4:171 (“do not say, ‘Three’”, Sahih\nInternational) and 5:73; whether those verses address the doctrine as\nChristians state it is a question on which scholars differ (see the\nChapter 26 note on tawḥīd).</p>\n"], "tx153a": ["the earlier word was bent in the keeping of it", "<p>The doctrine of taḥrīf, the charge that the earlier scriptures were\naltered. The Quran speaks of some who distort the word of God in 2:75,\n4:46, 5:13 and 5:41; the Abdel Haleem translation renders three of these\n(4:46, 5:13, 5:41) as “distort the meaning”, a translator’s choice that\nalready takes a side. Whether the verses describe a change to the text\nor a misreading of its meaning has been debated since the early\ncenturies of Islam. See Gabriel Said Reynolds, “On the Qurʾanic\nAccusation of Scriptural Falsification (taḥrīf) and Christian\nAnti-Jewish Polemic.” Hamza holds correction and confirmation together;\nhis “copied wrong, weighted wrong” touches both forms, and Chapter 31\nleaves open which he holds.</p>\n"], "tx154a": ["some of the very words Hamza praises God with", "<p>the divine name al-Raḥmān is attested in pre-Islamic Arabian\nmonotheist usage, and part of the Quran’s religious vocabulary (masjid,\nqurbān, furqān, sakīna) has roots in Aramaic and Syriac. The point is a\nshared late-antique religious language, not the derivation of one text\nfrom another. On Reynolds’s account the relationship is not a vague oral\ninheritance but a learned engagement: the Quran presumes a hearer who\nalready holds the biblical tradition in detail, and reworks it with\nintention: the “biblical subtext” described by Gabriel Said Reynolds.\nThe scholarship that reads the Quran as a coherent late-antique text in\nconversation with biblical and Syriac tradition includes Reynolds,\nAngelika Neuwirth, Nicolai Sinai, and Ahmad al-Jallad; for a more\nrevisionist account, Stephen Shoemaker. Muslim scholars who read the\nQur’an in its historical setting include Fazlur Rahman and Abdullah\nSaeed.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>

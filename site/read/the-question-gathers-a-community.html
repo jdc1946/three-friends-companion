@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>The Question Gathers a Community · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>The Question Gathers a Community</h1><p class="subtitle">The Park, a Few Months Later</p><p>What follows is not a record of one real afternoon. I have written it myself, in Joshua’s voice, because the question was his. The young people in it, Maya, Priya, Daniel, Leila, Aisha, and Zubair, are invented, here and wherever they return later in the book, and so is the afternoon they spend with Hamza and with me.</p>
+
+<h2>* * *</h2>
+
+<p>A few months after Coronation Day, we were back at the same park, though the bunting had come down, the roses by the gate were over for the year, and the leaves on the sycamores had started to turn. I had asked Papa if he would come and actually sit with us this time, rather than wait on the bench while I went over on my own, and he said he would, and then asked if I would mind Hamza coming too.</p>
+
+<p>I did not, though I was curious, and I told him Hamza was welcome, if the others did not mind two old men listening in rather than one. Papa and Hamza have been friends for over twenty years, since before I was born, since the two of them met at a Muslim and Christian perspectives meeting at the university and found they disagreed about nearly everything and neither one minded. They arrived at the park side by side, already mid-argument about something neither would explain. The last time, Papa had waited on the bench while I went over alone, and I had not once looked back to see whether he minded.</p>
+
+<p>My friends did not seem to mind either of the old men. Maya made room on the wall without being asked. Priya looked up from her book long enough to say hello and then went back to it. Daniel nodded and carried on with his laces. He had the look of someone who had not slept properly. As the afternoon went on, with nothing to check and nowhere else he needed to be, he seemed more relaxed than when he arrived. Leila had brought a tin of something that smelled of cardamom and passed it round before anyone had properly sat down. Aisha arrived with her phone already put away, which I would learn later was not a small thing for her. Zubair came last, as he generally did, and sat slightly outside the circle rather than in it, though close enough to hear everything.</p>
+
+<p>It was Maya who asked what Papa was actually doing there. Not unkindly. She wanted to know, she said, whether he was the sort of Christian who could listen to all of this and go back to his own life exactly as before. She had had enough, she said, of faith that touched nothing. If it did not change what any of them did on a Tuesday, she was not sure what it was for.</p>
+
+<p>Papa told her he thought she was right, and that he would rather be told that to his face than be humoured. Hamza said, before Papa had finished, that he had been telling him the same thing for twenty years with rather less success. Maya laughed. It was the first time I had seen anyone tease the two of them together, like a long-running joke the rest of us did not yet know.</p>
+
+<p>Before we got much further, Maya said if this was going to keep happening, she wanted rules. Not slogans: nobody shutting anybody down with a verse or a line that was supposed to end the conversation. If something felt too neat, we would stop and look again. And, she said, looking straight at Papa, actual outcomes, not just talk that made everyone feel clever and changed nothing by Thursday.</p>
+
+<p>“Faith that changes nothing on a Tuesday is not faith,” Hamza said. “<a class="nref" href="#n-tx259a" data-n="tx259a">It is furniture</a>.”</p>
+
+<p>Nobody argued with that. Papa least of all.</p>
+
+<p>I asked Hamza what he thought he was there to do. He said he came as a Muslim, and that where he saw things differently he would say so.</p>
+
+<p>At one point Papa and Maya fell into a side conversation around <a class="nref" href="#n-tx260a" data-n="tx260a">a verse in Romans about creation</a> “groaning,” a phrase Maya had read once and could not decide whether she found beautiful or absurd. Papa said that is what happens when you lift a phrase out of a letter and read it on its own; few lines survive that kind of treatment with their meaning intact. Read in its place, in the letter as a whole, it stopped sounding strange and started sounding like pain with something at the end of it. Leila, still holding the tin, said she liked listening to the two of them work something out properly rather than trading verses at each other like weapons. That, she said, was the difference between a real answer and a slogan.</p>
+
+<p>Aisha asked the harder question. Her phone was in her bag rather than her hand, and she asked it looking straight at Papa rather than at the ground. Could anyone actually still believe things, she wanted to know, once they knew all the reasons people gave for not believing them. She said it plainly, not as a challenge exactly, more as a question she had been carrying round for longer than an afternoon.</p>
+
+<p>Papa did not have a quick answer, and said so. Then he told a story he has told many times since, about <a class="nref" href="#n-tx156a" data-n="tx156a">two people walking away from Jerusalem</a> on the third day after their teacher had been crucified, still grieving him, even though a report had reached them that same morning that he was alive. They did not recognise him when he joined them on the road, and listened as he went back through Moses and the prophets and showed them how the whole of it, read together, had been leading to this. It was only later, at a table, when he broke bread and gave it to them, that they knew who he was, and the grief that had walked the whole road with them lifted at once, gone as suddenly as it had come. The two on the road had every reason not to believe, and they were walking with the one who had risen. “Grief does not lift like that,” Hamza said.</p>
+
+<p>Papa asked him what he meant.</p>
+
+<p>“You tell it as though the meal simply cleared it away,” he said. “I do not think it works that fast, even in a story told to make a point. I think the two of them were still grieving at that table too, only differently, glad and unsteady at once. You smooth it because it is a good story and you want it to land. Leave the unsteadiness in. It is truer, and it is not your detail to smooth away.”</p>
+
+<p>Papa thought about that, and told him he was probably right, and that he had been telling it the easy way for years without noticing. Nobody in the group seemed surprised that the two of them had just disagreed about something in front of us. If anything, Papa looked pleased, the way he looks pleased when two people he trusts disagree and neither minds.</p>
+
+<p>It was then that Aisha said what she had not said earlier. She said the reason she had put her phone away before she even reached the wall was that most nights she read arguments about exactly this, for hours, at an hour when everything sounds true, the case for and the case against both, until she could no longer tell which voice in her head was hers. Leaving it in her bag, she said, was the only reason she had asked her question out loud instead of typing it into someone else’s thread and waiting to see who answered. Nobody had a reply ready for that, and nobody tried to make one up.</p>
+
+<p>Priya, in her precise way, asked whether we could keep doing this. Not as a one-off, she said, but properly, on purpose, the way you keep a Wednesday clear rather than hoping one turns up. Daniel said that was the only version of it worth doing; anything less was just vibes with snacks.</p>
+
+<p>Zubair spoke up then, for almost the first time. He said he would come, and he would keep coming, but only if it was not going to be only about the two of them, Papa’s faith and Hamza’s, going back and forth while the rest of us only listened. He wanted his own questions in the room too, not as an afterthought. Papa said it would not be, and Aisha said she would hold him to that.</p>
+
+<p>“A road,” Papa said, half to himself, still thinking about the story.</p>
+
+<p>“A table,” said Daniel, not looking up from his laces.</p>
+
+<p>“And a river,” said Leila, before Papa could get there himself, glancing at me. I had told her, on one of our long walks, about the river Papa says the whole Bible runs like, from its source to the sea.</p>
+
+<p>Hamza did not say anything to that. He only looked at Papa, and I understood, even watching from outside their friendship, that he was not going to hand Papa the last word simply because it was a good line to end on. He would give him the story. He would not always give him the ending.</p>
+
+<p>It occurred to me on the walk back that Papa and Hamza had built the whole of their friendship without a phone in the room to interrupt it, for most of the twenty years they had known each other. The seven of us were trying to build something like it in the one decade neither of them had grown up in: a phone in every pocket, an argument to disagree with before breakfast, and rarely enough sleep to meet any of it well rested. That seemed to make it harder to build, and no less worth building.</p>
+
+<p>Before we broke up, Papa said yes, that we would keep meeting. Then, one after another, without anyone making a performance of it, the rest of us said it too: Maya, Priya, Daniel, Leila, Aisha, Zubair, and last of all Hamza, who said it the way he says most things, as though he had already decided and was only now getting round to telling us. Whatever it was going to become, none of us wanted to be the reason it stopped at one afternoon in a park with the bunting down.</p>
+
+<p>That is as much as I have written in Joshua’s voice. What came next I can tell in my own.</p>
+
+<h2>* * *</h2>
+
+<p>A few weeks after that, Nana, Joshua, and I were on the Arbroath cliffs. It was Joshua who picked up the question again. He had been talking with his friend Zubair at school, and what struck him was how much simpler Islam seemed: God forgives those who turn back to him, no cross required. But he was not going to take it on trust any more than he took his own faith on trust; the questions he was asking of Christianity, he said, deserved to be asked of Islam too. That brought us to the question that sits beneath the one he had asked in Preston: are we even talking about the same God? It was a question to take back to Hamza.</p>
+
+<p>I said what I think is true: <a class="nref" href="#n-tx261a" data-n="tx261a">there is real overlap</a>. Creator, Judge, Sustainer; the God that both our communities trace back to Abraham. When I later put the question to Hamza, he did not let that go unqualified, and he was right not to. Sincerity matters, he said, but identity matters more. For him, God is singular in the strongest possible sense, al-tawḥīd: no partners, no division, nothing within God that could be called a relationship between persons. Al-Ghanī, he reminded me, is <a class="nref" href="#n-tx262a" data-n="tx262a">the Self-Sufficient</a>: one of the most beautiful of the divine names, and a truth Christians confess as well. The question between us was never the name. It was whether the cross contradicts it: whether a God who needs nothing could choose to bleed and remain the God who needs nothing.</p>
+
+<p>What Hamza and I worked out, across many such conversations, was not an agreement. It was a way of proceeding. There are only a few honest things you can do when two convictions collide: pretend the collision is not real, declare one side the winner before the conversation has even begun, or slow down enough to see exactly where the disagreement lies. We chose the third. Hamza’s only condition, which became the governing rule for everything that followed, was that he would take part as a Muslim, not as a mirror for my story. Where Islam saw things differently, genuinely differently, he would say so, even when it was uncomfortable. Especially then. And if he thought the whole frame was wrong, he would say that too. His father had once told him that if you only ever talk to people who agree with you, you have not thought; you have only rehearsed.</p>
+
+<p>To that, we added Maya’s rules from the park, and a few more. No shutting each other down with slogans. If something felt too neat, we would pause and look again. We would name the mess without rushing to tidy it up (the wars, floods, and arguments that fill the news), and we would treat lament as a proper response in the presence of God, not a failure of faith. And, at Maya’s insistence, we would keep asking what difference any of it made on a Tuesday morning: what actually changes in how we live because of what we say we believe. Faith that changes nothing on a Tuesday, as Hamza put it, is furniture.</p>
+
+<p>This book is what came of all that, though it is not the conversation itself written down. I thought for a long time about telling it as a story, and there is a version of it that runs that way. In the end, I decided that the differences between these two great faiths deserve to be set out more plainly than a story alone allows: side by side, each in the world it actually came from, with the disagreements named, not dissolved.</p>
+
+<p>I have tried to write it the way Hamza asked me to: plainly, with the differences left standing. That I can do so and still call him a friend is the book’s first argument, before a word of it is written.</p>
+
+<p>John Drummond Clark</p>
+<details class="box notes-list"><summary><strong>Notes for this section</strong> (5)</summary><dl><dt id="n-tx259a">It is furniture</dt><dd><p>Hamza’s line has a counterpart on the Christian side in James 2:17,
+“faith by itself, if it has no works, is dead”, and in James 2:14–26 as
+a whole. The Quran pairs belief with action in the same way: “except for
+those who believe, do good deeds, urge one another to the truth, and
+urge one another to steadfastness” (103:3, Abdel Haleem; “who have
+believed and done righteous deeds and advised each other to truth and
+advised each other to patience” in Sahih International). Neither
+scripture treats faith as an inner opinion that leaves the rest of life
+untouched.</p>
+</dd><dt id="n-tx260a">a verse in Romans about creation</dt><dd><p>Romans 8:19–23. Paul says that creation “was subjected to futility”
+and that “the whole creation has been groaning in labour pains until
+now” (8:20, 22), waiting with believers for the redemption of the body.
+Maya’s uncertainty whether the phrase is beautiful or absurd is the
+response Paul expects: the groaning is lament with a direction. What it
+waits for, creation “set free from its bondage to decay” (8:21), is the
+new creation of Chapter 32.</p>
+</dd><dt id="n-tx156a">two people walking away from Jerusalem</dt><dd><p>The road to Emmaus: Luke 24:13–35. Two of Jesus’s followers leave
+Jerusalem on the third day, joined on the road by a stranger they do not
+recognise. He takes them back through Moses and the prophets, and they
+know him at the table, in the breaking of the bread. The report that had
+reached them that morning is the women’s news of the empty tomb (Luke
+24:22–24). The story returns at the close of the book, in Where the
+Question Led, where the note on “their eyes were opened” traces the echo
+of Genesis 3:7 in Luke’s Greek. Hamza’s objection has support in the
+text, which does not say that the grief lifted at the table. The two
+have “stood still, looking sad” (24:17), their hearts are “burning” as
+he talks (24:32), and in the scene that follows the disciples are
+“startled and terrified” (24:37) and “in their joy <strong>…</strong>
+disbelieving and still wondering” (24:41). One of the two is named
+Cleopas (24:18).</p>
+</dd><dt id="n-tx261a">there is real overlap</dt><dd><p>That the two faiths share genuine common ground (one God, Creator,
+Judge, and Sustainer, the God both communities trace to Abraham), and
+yet that the shared words can carry different freight, so that agreement
+on the name is not yet agreement on the identity, is a central concern
+of the modern Christian–Muslim dialogue tradition. The Quran itself
+tells believers to say to the People of the Book, “our God and your God
+are one [and the same]” (29:46, Abdel Haleem; “our God and your God is
+one” in Sahih International), and invites them to “a statement that is
+common to us all” (3:64, Abdel Haleem). See Colin Chapman, Cross and
+Crescent, and, behind it, Kenneth Cragg, The Call of the Minaret. The
+Second Vatican Council said that Muslims “adore the one God, living and
+subsisting in Himself, merciful and all-powerful” (Nostra Aetate 3,
+1965). Miroslav Volf argues in Allah: A Christian Response that
+Christians and Muslims have a common God, though they describe him very
+differently. Others reply that because Christians confess the Trinity,
+“God is one” does not mean the same on each side.</p>
+</dd><dt id="n-tx262a">the Self-Sufficient</dt><dd><p>Quran 35:15: “People, it is you who stand in need of God – God needs
+nothing and is worthy of all praise” (Abdel Haleem); “O mankind, you are
+those in need of God, while God is the Free of need, the Praiseworthy”
+(Sahih International, with “God” for “Allāh”). Paul says something close
+to this to the Athenians: God is not “served by human hands, as though
+he needed anything” (Acts 17:25). Chapter 28 returns to the name and
+asks whether a God who needs nothing can give himself in love; see the
+note there.</p>
+</dd></dl></details><div class="pn"><a href="where-the-question-came-from.html">&larr; Where the Question Came from</a><a href="invitation.html">Invitation &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx259a": ["It is furniture", "<p>Hamza’s line has a counterpart on the Christian side in James 2:17,\n“faith by itself, if it has no works, is dead”, and in James 2:14–26 as\na whole. The Quran pairs belief with action in the same way: “except for\nthose who believe, do good deeds, urge one another to the truth, and\nurge one another to steadfastness” (103:3, Abdel Haleem; “who have\nbelieved and done righteous deeds and advised each other to truth and\nadvised each other to patience” in Sahih International). Neither\nscripture treats faith as an inner opinion that leaves the rest of life\nuntouched.</p>\n"], "tx260a": ["a verse in Romans about creation", "<p>Romans 8:19–23. Paul says that creation “was subjected to futility”\nand that “the whole creation has been groaning in labour pains until\nnow” (8:20, 22), waiting with believers for the redemption of the body.\nMaya’s uncertainty whether the phrase is beautiful or absurd is the\nresponse Paul expects: the groaning is lament with a direction. What it\nwaits for, creation “set free from its bondage to decay” (8:21), is the\nnew creation of Chapter 32.</p>\n"], "tx156a": ["two people walking away from Jerusalem", "<p>The road to Emmaus: Luke 24:13–35. Two of Jesus’s followers leave\nJerusalem on the third day, joined on the road by a stranger they do not\nrecognise. He takes them back through Moses and the prophets, and they\nknow him at the table, in the breaking of the bread. The report that had\nreached them that morning is the women’s news of the empty tomb (Luke\n24:22–24). The story returns at the close of the book, in Where the\nQuestion Led, where the note on “their eyes were opened” traces the echo\nof Genesis 3:7 in Luke’s Greek. Hamza’s objection has support in the\ntext, which does not say that the grief lifted at the table. The two\nhave “stood still, looking sad” (24:17), their hearts are “burning” as\nhe talks (24:32), and in the scene that follows the disciples are\n“startled and terrified” (24:37) and “in their joy <strong>…</strong>\ndisbelieving and still wondering” (24:41). One of the two is named\nCleopas (24:18).</p>\n"], "tx261a": ["there is real overlap", "<p>That the two faiths share genuine common ground (one God, Creator,\nJudge, and Sustainer, the God both communities trace to Abraham), and\nyet that the shared words can carry different freight, so that agreement\non the name is not yet agreement on the identity, is a central concern\nof the modern Christian–Muslim dialogue tradition. The Quran itself\ntells believers to say to the People of the Book, “our God and your God\nare one [and the same]” (29:46, Abdel Haleem; “our God and your God is\none” in Sahih International), and invites them to “a statement that is\ncommon to us all” (3:64, Abdel Haleem). See Colin Chapman, Cross and\nCrescent, and, behind it, Kenneth Cragg, The Call of the Minaret. The\nSecond Vatican Council said that Muslims “adore the one God, living and\nsubsisting in Himself, merciful and all-powerful” (Nostra Aetate 3,\n1965). Miroslav Volf argues in Allah: A Christian Response that\nChristians and Muslims have a common God, though they describe him very\ndifferently. Others reply that because Christians confess the Trinity,\n“God is one” does not mean the same on each side.</p>\n"], "tx262a": ["the Self-Sufficient", "<p>Quran 35:15: “People, it is you who stand in need of God – God needs\nnothing and is worthy of all praise” (Abdel Haleem); “O mankind, you are\nthose in need of God, while God is the Free of need, the Praiseworthy”\n(Sahih International, with “God” for “Allāh”). Paul says something close\nto this to the Athenians: God is not “served by human hands, as though\nhe needed anything” (Acts 17:25). Chapter 28 returns to the name and\nasks whether a God who needs nothing can give himself in love; see the\nnote there.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>

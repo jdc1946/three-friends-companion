@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Chapter 6: Babel, and the Diagnosis · Three Friends, One Conversation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1E2A38;--ink-soft:#5B6472;--parchment:#EAE4D6;--panel:#F7F3EA;--line:#D6CDB6;--river:#2F6B6E;--river-deep:#1F4B4D;--gold:#A9812F;--rubric:#8B3A2E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.65 Spectral,Georgia,serif}
+a{color:var(--river)}
+header.top{background:var(--river-deep);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font:500 14px/20px system-ui,-apple-system,sans-serif}
+header.top a{color:#e6f1f2;text-decoration:none}
+header.top a:hover{color:#fff;text-decoration:underline}
+header.top .brand{font:600 17px Fraunces,Georgia,serif;color:#fff;margin-right:auto}
+.proto{background:#f3e6c4;color:#5a4410;font:13px/1.4 system-ui,sans-serif;padding:6px 18px;text-align:center}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:.2em 0 .1em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.subtitle{font-style:italic;color:var(--ink-soft);margin:0 0 1.5em}
+h2.table{color:var(--rubric);border-top:1px solid var(--line);padding-top:1em}
+blockquote.scripture{margin:1.4em 0;padding:.8em 1.2em;background:#fff;border-left:3px solid var(--gold);border-radius:3px}
+blockquote.scripture p{margin:0 0 .3em}
+blockquote.scripture cite{font:14px system-ui,sans-serif;color:var(--ink-soft);font-style:normal}
+p.sep{text-align:center;color:var(--ink-soft);letter-spacing:.4em}
+a.nref{color:inherit;text-decoration:none;border-bottom:2px solid rgba(169,129,47,.45);cursor:pointer}
+a.nref:hover,a.nref.on{background:rgba(169,129,47,.15)}
+a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
+#note{position:fixed;z-index:20;right:16px;bottom:16px;max-width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:14px 16px 12px;font-size:16px;line-height:1.5;display:none}
+#note .h{font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;padding-right:24px}
+#note button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-soft)}
+@media(max-width:700px){#note{left:8px;right:8px;max-width:none}}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px 12px;margin:2em 0}
+.box h2{margin-top:.7em;font-size:1.1rem}
+.box ul,.box ol{padding-left:1.2em}
+.box li{margin:.4em 0}
+.watch li a{font-weight:600}
+.notes-list{font-size:16px}
+.notes-list dt{font-weight:600;margin-top:1em}
+.notes-list dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
+.fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
+.toc li{margin:.25em 0}
+.toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
+.door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--river);box-shadow:0 3px 12px rgba(31,75,77,.15)}
+.door strong{display:block;font:600 1.15rem Fraunces,Georgia,serif;color:var(--river-deep);margin-bottom:6px}
+.door span{font-size:16px;color:var(--ink-soft)}
+.emmaus{font:italic 1.25rem/1.5 Spectral,Georgia,serif;border-left:3px solid var(--gold);padding-left:16px;margin:1.2em 0}
+.draft{border:1px dashed var(--gold);background:#fffaf0;padding:10px 14px;border-radius:6px}
+.draft::before{content:"Draft wording for John to rewrite";display:block;font:600 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.path li{margin:.8em 0}
+.path .why{display:block;font-size:16px;color:var(--ink-soft)}
+footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-serif;color:var(--ink-soft);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="../index.html">Three Friends, One Conversation</a><a href="../read/index.html">Read</a><a href="../paths/friend.html">Paths</a><a href="../ask/index.html">Ask</a></header>
+<div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
+<main>
+<h1>Chapter 6: Babel, and the Diagnosis</h1>
+<p>Then Babel. Humanity gathers on a plain, lays bricks for stone, and sets out to build <a class="nref" href="#n-tx027a" data-n="tx027a">a tower with its top in the heavens and to make a name for itself</a>. The tower is most likely a ziggurat, the stepped temple-mountain that stood at the heart of every great Mesopotamian city, raised, on a reading argued by John Walton among others, not as a stair for people to climb to heaven but as a landing-place for the god to come down: a meeting of earth and sky engineered on human terms, a counterfeit of the garden the world had lost.</p>
+
+<p>Genesis tells it with a wry humour. The builders mean their tower to reach heaven, and the joke of the story is that God must come down even to look at it; the city’s name, Babel, sounds in Hebrew like balal, the word for confusion. They are scattered into many tongues, and the opening movement ends with the world a crowd of rival peoples, each grasping its own name, each raising its own tower, none doing the human job they were made for.</p>
+
+<p>A word on the word. “The Fall” has accumulated many assumptions: inherited guilt, shame, and a piece of forbidden fruit. Most of it can be set down. The term names something simpler and graver: a relationship broken at the root and a world bent because of it.</p>
+
+<p>Read together, these stories are the diagnosis that the rest of the Bible will treat. And this is where the two traditions part company most deeply, though quietly, in what each takes the world to be. To the Christian instinct, something has gone wrong here that needs mending; the world east of the garden is a good thing that has been damaged, and the damage is the problem the rest of the story sets out to address.</p>
+
+<p>East of the garden, the longings do not leave. People everywhere want justice and cannot finally attain it; reach for beauty and watch it fade; love and lose; want truth and bend it; prize freedom and trade it away; trust power and are betrayed by it; and pray, even now, to someone they cannot name. You do not need to believe in a garden to feel the gap it opens: the stubborn sense that the world is not as it should be, even when we cannot say how we would know. Each longing works like a signpost knocked askew: still pointing, but no longer trusted. The Christian reading then takes them as the image-bearer’s memory of the task: to rule justly, to keep close to God, to make things and call them good. That memory persists through the fracture. The book will come back to them, because at its centre is a single afternoon when all of them break at once on one man.</p>
+
+<h2 id="at-the-table" class="table">At the Table</h2>
+
+<p>Babel, he handed straight back. <a class="nref" href="#n-tx184a" data-n="tx184a">It is not in the Quran at all</a>, he told me; and when I called it the confusion of tongues, he corrected me: scattered was the better word, the many languages of humankind counted <a class="nref" href="#n-tx028a" data-n="tx028a">among God’s signs, not his punishments</a>.</p>
+
+<p>Yet on one point, the two traditions converge, from opposite directions. When I spoke of the world needing to be put right, Hamza offered something from his own scripture that I have never quite known how to handle. “Before you were born, the Quran says, <a class="nref" href="#n-tx195a" data-n="tx195a">every soul was asked whether God was their Lord</a>. Everyone said yes. You just forgot.” A covenant older than memory, a yes given before one existed and then mislaid. It is not the fracture Genesis describes, but it is a near neighbour to it: both traditions hold that human trouble, at bottom, is the forgetting or the breaking of something that was once whole.</p>
+
+<p>That little word, or, carried more than it looked. Forgetting or breaking: the whole disagreement between us came down, in the end, to which of those two the trouble really was, and we had never once stopped to argue it. So we did.</p>
+
+<p>I told him where it sat for me, as the plainest fact I knew about myself. I can see the better thing and choose the worse, knowing while I do it that it is worse. That is not a gap in what I know. It is a split in what I want. It has never felt to me like a distance from God that a reminder would close. It has felt like damage, something wrong with the wanting itself.</p>
+
+<p>Hamza knew the feeling and named it differently. “We call that ghafla,” he said. “Heedlessness. You knew, and you let yourself forget you knew. But <a class="nref" href="#n-tx196a" data-n="tx196a">forgetting is not the same as being broken</a>.” What he knew of himself, he said, was the drift and then the turning back, the relief of it, the door standing open every time. “A child who wanders off is not lame. He is a child who wandered off. Call him, and he comes.”</p>
+
+<p>But everyone wanders, I said, and everyone keeps wandering, and that was the part I could not read as only forgetting. If it were only that, the people most often reminded would drift the least, and they do not. The most warned, the most taught, the most religious, fail too, and know it, and do it again. A fault you cannot teach or frighten or reward out of a person looks to me less like a poor memory than like something bent in the works.</p>
+
+<p>“And to me it looks like the opposite,” he said. “You are pointing at the failing. I am pointing at the turning back. The Quran not only tells a person to remember; it tells him he can, and that when he does, God is already there to receive him. <a class="nref" href="#n-tx029a" data-n="tx029a">Tawba</a>, turning back, works. Dhikr, remembrance, works. You do not call a corpse and expect it to sit up. That people answer at all is the proof that what God put in them at the beginning was never destroyed, only buried. If we were broken at the root, the turning back you watch us do would not be possible.”</p>
+
+<p>I put it back through the picture the chapter had used: the longings that still point and are no longer trusted, justice, love, truth, the rest, each a signpost knocked askew. To me that was a wound you could see in daylight: the pointing survives, but the post is bent, and no one who reads it is quite able to follow it. Hamza took the same signpost and read it whole. “A signpost you have stopped reading is not broken,” he said. “It is ignored. Wipe the dirt off and it points true. That is what a prophet is for.”</p>
+
+<p>Neither of us shifted the other, and I had not expected to. But the ground under everything else had come into view. Joshua saw it before I said it. “So if you’re right,” he said to me, “the help has to come from outside, because the thing that would fix it is the thing that’s broken. And if you’re right,” he turned to Hamza, “it only has to come from in front. Someone to remind you.” That was it exactly. What you take to be broken decides what you would even call a rescue. A wound waits for a healer; a drift waits for a reminder. Everything the two of us still had to argue, all the way to a cross neither of us had reached, was already folded into the one small word we could not agree on. Or.</p>
+
+<p>Into that scattered world, <a class="nref" href="#n-tx030a" data-n="tx030a">God will one day call a family</a> with the answer for the others. Hamza knew where it was heading before I said it. “The blessing to all nations,” he said, “as you tell it.” I asked whether the Quran put it that way. “<a class="nref" href="#n-tx031a" data-n="tx031a">We have Ibrahim, more than you do in some ways</a>. But not as a blessing flowing out to everyone. He is the leader, the model of submission. The example is for everyone; the covenant rests on the righteous of his line.” The nearer question, the one anyone east of the garden has to answer first, is simply how a person is meant to live in a place like this.</p>
+
+<p>Listen: What’s So Bad About Babel? (<a href="http://bibleproject.com/podcasts/whats-so-bad-about-babel" target="_blank" rel="noopener"><u>bibleproject.com/podcasts/whats-so-bad-about-babel</u></a>)</p>
+<div class="box watch" id="watch"><h2>Watch</h2><ul><li><a href="https://youtube.com/watch?v=aIhYhomjNEo" target="_blank" rel="noopener">Does the Qur&#x27;an Envision a Primordial Covenant? (Reynolds)</a></li><li><a href="https://youtube.com/watch?v=_kCJ-hmiVzU" target="_blank" rel="noopener">Babylon - (Dis)Organized Community (N.T. Wright)</a></li><li><a href="https://youtube.com/watch?v=_xGdBvALNyM" target="_blank" rel="noopener">Why We Struggle with Sin (Dr. Shabir Ally)</a></li></ul></div><div class="box" id="talk"><h2>Talk about it</h2><ol><li>The chapter reads Babel as a diagnosis: the world east of the garden still aches for justice, truth and rest it cannot reach. Which of those longings do you feel most keenly?</li><li>Hamza and the author agree that something has gone wrong but disagree on the word for it, forgetting or breaking. Which fits your own experience of failure better?</li><li>Hamza offers a covenant made before birth and then mislaid. Does that feel closer to, or further from, the fracture Genesis describes?</li></ol></div><details class="box notes-list"><summary><strong>Notes for this section</strong> (8)</summary><dl><dt id="n-tx027a">a tower with its top in the heavens and to make a name for itself</dt><dd><p>The tower is most likely a ziggurat: the stepped temple-platform of
+Mesopotamian cities. Genesis notices the foreign technology with an
+immigrant’s eye: “they had brick for stone, and bitumen for mortar”
+(11:3), mudbrick described for an audience that built in stone. The
+greatest ziggurat, Etemenanki at Babylon, bore the name “house of the
+foundation of heaven and earth”, and that is the sharpest part of the
+background, for a ziggurat was not a stairway for people to climb up but
+a landing-stair for the god to come down (so John H. Walton; not every
+scholar agrees): a man-made meeting place of heaven and earth. Babel is
+the counterfeit of Eden, the place of meeting built on human terms,
+which gives the story its driest line: this is the tower God must “come
+down” even to see (11:5). The city’s own name carries the verdict twice:
+in Babylonian, bab-ili, “gate of the god”; in Hebrew it sounds like
+balal, “confusion.” Pope Leo XIV reads Babel as a project “conceived
+without reference to God, supported by a uniformity that eliminated
+diversity”, and asks Christians to be “builders of communion, rather
+than architects of Babel” (Magnifica humanitas, 15 May 2026, paragraphs
+7 and 16).</p>
+</dd><dt id="n-tx184a">It is not in the Quran at all</dt><dd><p>The Quran has no Babel, but it has a tower. In the Pharaoh cycle
+Pharaoh tells Haman to bake clay bricks and build him “a tall building”
+(28:38) or “a tall tower” (40:36) so that he may reach the heavens and
+look for Moses’ God (Abdel Haleem), a resemblance any reader of Genesis
+11 will notice. The Quran also names Babylon (Bābil) once, in connection
+with the angels Hārūt and Mārūt (2:102).</p>
+</dd><dt id="n-tx028a">among God&#x27;s signs, not his punishments</dt><dd><p>Quran 30:22: “Another of His signs is the creation of the heavens and
+earth, and the diversity of your languages and colours” (Abdel Haleem);
+and 49:13: “O mankind, indeed We have created you from male and female
+and made you peoples and tribes that you may know one another” (Sahih
+International). The second is among the most quoted verses in Muslim
+communities, and readers with Muslim friends will likely have heard it
+offered as Islam’s charter for difference. Genesis agrees more than the
+word “confusion” suggests: the builders’ own stated fear was “otherwise
+we shall be scattered abroad upon the face of the whole earth” (11:4):
+dispersion was the mandate they were refusing, not the curse they
+received. And at Pentecost the good news goes out in every language
+rather than one (Chapter 31): both scriptures, in the end, bless the
+many tongues.</p>
+</dd><dt id="n-tx195a">every soul was asked whether God was their Lord</dt><dd><p>Quran 7:172: “when your Lord took out the offspring from the loins of
+the Children of Adam and made them bear witness about themselves, He
+said, ‘Am I not your Lord?’ and they replied, ‘Yes, we bear witness’”
+(Abdel Haleem). The verse gives its purpose: so that they cannot say on
+the Day of Resurrection that they were unaware (ghāfilīn), which is
+Hamza’s word ghafla. Commentators read the scene in different ways. Ibn
+Kathīr links it to the fiṭra (30:30) and says God made them testify “by
+circumstance and words”; he also cites the hadith in which God wipes
+Adam’s back and brings out his descendants, which ends: “Adam forgot and
+his offspring forgot, Adam made a mistake and his offspring made
+mistakes” (al-Tirmidhī, graded ḥasan ṣaḥīḥ; Ibn Kathīr’s translation).
+Qurṭubī calls the verse problematic (mushkila) and sets out three
+readings: a figure for the evidence of creation, spirits brought out
+before bodies, and the hadith of the wiping of Adam’s back. See also the
+video by Gabriel Said Reynolds listed at the end of this chapter.</p>
+</dd><dt id="n-tx196a">forgetting is not the same as being broken</dt><dd><p>Islamic tradition does recognise a divided self. The Quran speaks of
+the soul that “incites him to evil” (12:53, Abdel Haleem; spoken in the
+story of Yusuf), the “self-reproaching soul” (75:2, Abdel Haleem) and
+the “soul at peace” (89:27, Abdel Haleem). Later Muslim writers,
+especially in the Sufi tradition, read these as stages of the self. The
+disagreement with the narrator is therefore not over whether the pull
+toward evil exists, but over whether it is a wound at the root or a
+trial to be mastered.</p>
+</dd><dt id="n-tx029a">tawba</dt><dd><p>Arabic tawba, literally “turning back”, the Islamic word for
+repentance, the return to God after sin. It calls for sincere remorse,
+an end to the wrong, and a resolve not to repeat it; and where the wrong
+was done to another person, it calls for restitution, putting right what
+was harmed. That last requirement is the putting-right that the chapter
+keeps returning to. Whether turning back is itself enough, or whether
+putting wrong right finally needs a sacrifice, is the question the book
+comes to at the cross.</p>
+</dd><dt id="n-tx030a">God will one day call a family</dt><dd><p>Paul read the promise this way. In Galatians he quotes “All the
+Gentiles shall be blessed in you” (3:8, drawing on Genesis 12:3) and
+says that the Scripture “declared the gospel beforehand to Abraham”; by
+the chapter’s end he has drawn the conclusion: in the Messiah “there is
+no longer Jew or Greek, there is no longer slave or free, there is no
+longer male and female; for all of you are one,” and “if you belong to
+Christ, then you are Abraham’s offspring” (3:28–29). Babel’s rival
+peoples, regathered as a single family: the answer the one family
+carried turns out to include the peoples it was carried for.</p>
+</dd><dt id="n-tx031a">We have Ibrahim, more than you do in some ways</dt><dd><p>Readers will know the modern shorthand “the Abrahamic religions,” a
+modern term, in wide use only since the twentieth century, useful as a
+postcode and misleading as a map. This book mostly avoids it, not from
+pedantry but because the shared ancestor is also the contested
+inheritance: Judaism, Christianity and Islam do not so much share an
+Abraham as each tell his story as their own, and the chapters that
+follow stand inside that dispute rather than above it. Where the book
+needs the fact, it states it concretely: two communities, tracing
+themselves to one father, through two sons. Hamza’s portrait of Ibrahim
+rests on Quran 2:124, where God says “I will make you a leader of
+people” (Abdel Haleem; “a leader for the people”, Sahih International),
+and 2:131, where Abraham answers the command “Submit” with “I have
+submitted [in Islām] to the Lord of the worlds” (Sahih International).
+Because 2:124 speaks of leadership for the people, a Muslim reader might
+say that Ibrahim’s example is meant for all humankind and not only his
+line, so that the contrast with Genesis 12:3 is one of emphasis rather
+than of kind. Hamza’s second point has its text in the rest of 2:124:
+asked about his descendants, God answers, “My pledge does not hold for
+those who do evil” (Abdel Haleem). The Quran also speaks of a blessing
+that reaches beyond the family: God delivered Abraham and Lot to “the
+land We blessed for all people” (21:71, Abdel Haleem).</p>
+</dd></dl></details><div class="pn"><a href="chapter-05.html">&larr; The First City and the Flood</a><a href="chapter-07.html">Israel &rarr;</a></div>
+</main>
+<footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
+<script>window.NOTES={"tx027a": ["a tower with its top in the heavens and to make a name for itself", "<p>The tower is most likely a ziggurat: the stepped temple-platform of\nMesopotamian cities. Genesis notices the foreign technology with an\nimmigrant’s eye: “they had brick for stone, and bitumen for mortar”\n(11:3), mudbrick described for an audience that built in stone. The\ngreatest ziggurat, Etemenanki at Babylon, bore the name “house of the\nfoundation of heaven and earth”, and that is the sharpest part of the\nbackground, for a ziggurat was not a stairway for people to climb up but\na landing-stair for the god to come down (so John H. Walton; not every\nscholar agrees): a man-made meeting place of heaven and earth. Babel is\nthe counterfeit of Eden, the place of meeting built on human terms,\nwhich gives the story its driest line: this is the tower God must “come\ndown” even to see (11:5). The city’s own name carries the verdict twice:\nin Babylonian, bab-ili, “gate of the god”; in Hebrew it sounds like\nbalal, “confusion.” Pope Leo XIV reads Babel as a project “conceived\nwithout reference to God, supported by a uniformity that eliminated\ndiversity”, and asks Christians to be “builders of communion, rather\nthan architects of Babel” (Magnifica humanitas, 15 May 2026, paragraphs\n7 and 16).</p>\n"], "tx184a": ["It is not in the Quran at all", "<p>The Quran has no Babel, but it has a tower. In the Pharaoh cycle\nPharaoh tells Haman to bake clay bricks and build him “a tall building”\n(28:38) or “a tall tower” (40:36) so that he may reach the heavens and\nlook for Moses’ God (Abdel Haleem), a resemblance any reader of Genesis\n11 will notice. The Quran also names Babylon (Bābil) once, in connection\nwith the angels Hārūt and Mārūt (2:102).</p>\n"], "tx028a": ["among God's signs, not his punishments", "<p>Quran 30:22: “Another of His signs is the creation of the heavens and\nearth, and the diversity of your languages and colours” (Abdel Haleem);\nand 49:13: “O mankind, indeed We have created you from male and female\nand made you peoples and tribes that you may know one another” (Sahih\nInternational). The second is among the most quoted verses in Muslim\ncommunities, and readers with Muslim friends will likely have heard it\noffered as Islam’s charter for difference. Genesis agrees more than the\nword “confusion” suggests: the builders’ own stated fear was “otherwise\nwe shall be scattered abroad upon the face of the whole earth” (11:4):\ndispersion was the mandate they were refusing, not the curse they\nreceived. And at Pentecost the good news goes out in every language\nrather than one (Chapter 31): both scriptures, in the end, bless the\nmany tongues.</p>\n"], "tx195a": ["every soul was asked whether God was their Lord", "<p>Quran 7:172: “when your Lord took out the offspring from the loins of\nthe Children of Adam and made them bear witness about themselves, He\nsaid, ‘Am I not your Lord?’ and they replied, ‘Yes, we bear witness’”\n(Abdel Haleem). The verse gives its purpose: so that they cannot say on\nthe Day of Resurrection that they were unaware (ghāfilīn), which is\nHamza’s word ghafla. Commentators read the scene in different ways. Ibn\nKathīr links it to the fiṭra (30:30) and says God made them testify “by\ncircumstance and words”; he also cites the hadith in which God wipes\nAdam’s back and brings out his descendants, which ends: “Adam forgot and\nhis offspring forgot, Adam made a mistake and his offspring made\nmistakes” (al-Tirmidhī, graded ḥasan ṣaḥīḥ; Ibn Kathīr’s translation).\nQurṭubī calls the verse problematic (mushkila) and sets out three\nreadings: a figure for the evidence of creation, spirits brought out\nbefore bodies, and the hadith of the wiping of Adam’s back. See also the\nvideo by Gabriel Said Reynolds listed at the end of this chapter.</p>\n"], "tx196a": ["forgetting is not the same as being broken", "<p>Islamic tradition does recognise a divided self. The Quran speaks of\nthe soul that “incites him to evil” (12:53, Abdel Haleem; spoken in the\nstory of Yusuf), the “self-reproaching soul” (75:2, Abdel Haleem) and\nthe “soul at peace” (89:27, Abdel Haleem). Later Muslim writers,\nespecially in the Sufi tradition, read these as stages of the self. The\ndisagreement with the narrator is therefore not over whether the pull\ntoward evil exists, but over whether it is a wound at the root or a\ntrial to be mastered.</p>\n"], "tx029a": ["tawba", "<p>Arabic tawba, literally “turning back”, the Islamic word for\nrepentance, the return to God after sin. It calls for sincere remorse,\nan end to the wrong, and a resolve not to repeat it; and where the wrong\nwas done to another person, it calls for restitution, putting right what\nwas harmed. That last requirement is the putting-right that the chapter\nkeeps returning to. Whether turning back is itself enough, or whether\nputting wrong right finally needs a sacrifice, is the question the book\ncomes to at the cross.</p>\n"], "tx030a": ["God will one day call a family", "<p>Paul read the promise this way. In Galatians he quotes “All the\nGentiles shall be blessed in you” (3:8, drawing on Genesis 12:3) and\nsays that the Scripture “declared the gospel beforehand to Abraham”; by\nthe chapter’s end he has drawn the conclusion: in the Messiah “there is\nno longer Jew or Greek, there is no longer slave or free, there is no\nlonger male and female; for all of you are one,” and “if you belong to\nChrist, then you are Abraham’s offspring” (3:28–29). Babel’s rival\npeoples, regathered as a single family: the answer the one family\ncarried turns out to include the peoples it was carried for.</p>\n"], "tx031a": ["We have Ibrahim, more than you do in some ways", "<p>Readers will know the modern shorthand “the Abrahamic religions,” a\nmodern term, in wide use only since the twentieth century, useful as a\npostcode and misleading as a map. This book mostly avoids it, not from\npedantry but because the shared ancestor is also the contested\ninheritance: Judaism, Christianity and Islam do not so much share an\nAbraham as each tell his story as their own, and the chapters that\nfollow stand inside that dispute rather than above it. Where the book\nneeds the fact, it states it concretely: two communities, tracing\nthemselves to one father, through two sons. Hamza’s portrait of Ibrahim\nrests on Quran 2:124, where God says “I will make you a leader of\npeople” (Abdel Haleem; “a leader for the people”, Sahih International),\nand 2:131, where Abraham answers the command “Submit” with “I have\nsubmitted [in Islām] to the Lord of the worlds” (Sahih International).\nBecause 2:124 speaks of leadership for the people, a Muslim reader might\nsay that Ibrahim’s example is meant for all humankind and not only his\nline, so that the contrast with Genesis 12:3 is one of emphasis rather\nthan of kind. Hamza’s second point has its text in the rest of 2:124:\nasked about his descendants, God answers, “My pledge does not hold for\nthose who do evil” (Abdel Haleem). The Quran also speaks of a blessing\nthat reaches beyond the family: God delivered Abraham and Lot to “the\nland We blessed for all people” (21:71, Abdel Haleem).</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
+<script>
+(function(){var N=window.NOTES||{},box=document.getElementById('note'),cur=null;
+function close(){box.style.display='none';if(cur)cur.classList.remove('on');cur=null;}
+document.querySelectorAll('a.nref').forEach(function(a){a.addEventListener('click',function(e){
+ var n=N[a.dataset.n];if(!n)return;e.preventDefault();
+ if(cur===a){close();return;} if(cur)cur.classList.remove('on');cur=a;a.classList.add('on');
+ box.querySelector('.h').textContent='Note: '+n[0];box.querySelector('.b').innerHTML=n[1];box.style.display='block';box.scrollTop=0;});});
+box.querySelector('button').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
+})();
+</script>
+</body></html>
