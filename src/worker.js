@@ -12,7 +12,7 @@ const MODEL = "claude-sonnet-5-5";
 const DAILY_LIMIT = 20;          // questions per visitor per day
 const MAX_QUESTION = 1500;       // characters
 const MAX_TURNS = 10;            // earlier questions and answers sent back as context
-const MAX_ANSWER_TOKENS = 900;
+const MAX_ANSWER_TOKENS = 4000;
 
 const RULES = `You are a neutral guide to the book "Three Friends, One Conversation: A Christian, a Muslim, and a Question about Jesus" by John Drummond Clark. Readers of a private prototype of its companion website ask you about it. The book's text follows: each chapter or section inside a <section> tag, then its notes inside <notes>.
 
@@ -126,6 +126,7 @@ async function ask(request, env) {
 
   const data = await reply.json();
   const answer = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
+  if (data.stop_reason && data.stop_reason !== "end_turn") console.log("stop_reason", data.stop_reason, JSON.stringify(data.usage));
   if (!answer) return json({ error: "Sorry, no answer came back. Please try again.", remaining }, 502);
   return json({ answer, remaining });
 }
