@@ -259,6 +259,10 @@ a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
 .fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
 .toc li{margin:.25em 0}
+.fbform summary{cursor:pointer;padding:8px 0}
+.fbform textarea,.fbform input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px}
+.fbform button,.cbtn{font:600 14px system-ui,sans-serif;padding:7px 16px;border:0;border-radius:6px;background:var(--river);color:#fff;cursor:pointer}
+.fbmsg{font:14px system-ui,sans-serif;color:var(--river-deep)}
 .toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
 .door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
@@ -284,6 +288,15 @@ box.querySelector('button').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
 })();
+</script>"""
+
+
+FB_JS = r"""<script>
+document.querySelectorAll('.fbform form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var b=f.querySelector('button'),m=f.querySelector('.fbmsg');b.disabled=true;m.textContent='Sending…';
+ fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:f.dataset.page,text:f.elements.rtext.value,name:f.elements.rname.value,contact:f.elements.rcontact.value})})
+ .then(function(r){return r.json();}).then(function(j){if(j.ok){f.reset();m.textContent='Thank you. Your suggestion has been sent to the author.';}else{m.textContent=j.error||'Sorry, it could not be sent.';}})
+ .catch(function(){m.textContent='Sorry, it could not be sent. Please try again.';}).then(function(){b.disabled=false;});});});
 </script>"""
 
 
@@ -347,10 +360,14 @@ for k, t in enumerate(READ):
     prev = '<a href="%s.html">&larr; %s</a>' % (slug(READ[k - 1]), html.escape(nice(READ[k - 1])[1])) if k else "<span></span>"
     nxt = '<a href="%s.html">%s &rarr;</a>' % (slug(READ[k + 1]), html.escape(nice(READ[k + 1])[1])) if k + 1 < len(READ) else "<span></span>"
     subject = "Correction: " + ((ch + " ") if ch else "") + name
-    fb = "" if FEEDBACK_TO.endswith(".invalid") else ('<p class="fb">Spotted a mistake, or a reading that seems unfair to either tradition? '
-          '<a href="mailto:%s?subject=%s">Suggest a correction</a>.</p>') % (FEEDBACK_TO, html.escape(subject).replace(" ", "%20"))
+    fb = ('<details class="box fbform"><summary><strong>Suggest a correction</strong> '
+          '<span style="font-weight:400;color:var(--ink-soft)">: a mistake, or a reading that seems unfair to either tradition</span></summary>'
+          '<form data-page="%s"><p><label>What should change, and why?<br><textarea name="rtext" required maxlength="4000" rows="5"></textarea></label></p>'
+          '<p><label>Your name (optional)<br><input name="rname" maxlength="200"></label></p>'
+          '<p><label>Email, if you would like a reply (optional)<br><input name="rcontact" type="email" maxlength="200"></label></p>'
+          '<p><button type="submit">Send to the author</button> <span class="fbmsg" role="status"></span></p></form></details>') % html.escape(subject[12:])
     body = head + external_new_tab(h) + external_new_tab(extra_boxes) + fb + '<div class="pn">%s%s</div>' % (prev, nxt)
-    script = "<script>window.NOTES=%s;</script>" % json.dumps(notes_js, ensure_ascii=False) + NOTE_JS
+    script = "<script>window.NOTES=%s;</script>" % json.dumps(notes_js, ensure_ascii=False) + NOTE_JS + FB_JS
     write("read/%s.html" % slug(t), shell(((ch + ": ") if ch else "") + name + " · " + TITLE, body, 1, script))
     txt = subprocess.run(["pandoc", "-f", "html", "-t", "plain", "--wrap=none"], input=h, capture_output=True, text=True).stdout
     plain.append('<section title="%s%s">\n%s\n%s\n</section>' % ((ch + ": ") if ch else "", name,
@@ -493,4 +510,18 @@ write("ask/index.html", shell("Ask · " + TITLE, ask, 1, ASK_CSS + ASK_JS))
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Robots-Tag: noindex, nofollow\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
 print("ask built")
+CJS = r"""<script>
+(function(){var L=document.getElementById('clist');
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function load(){fetch('/api/corrections').then(function(r){return r.json();}).then(function(j){
+ if(j.error){L.textContent=j.error;return;} if(!j.items.length){L.textContent='No corrections yet.';return;}
+ L.innerHTML=j.items.map(function(c){return '<div class="box"><p class="kicker">'+esc(c.page)+' &middot; '+esc(new Date(c.when).toLocaleString('en-GB'))+'</p>'
+  +'<p style="white-space:pre-wrap">'+esc(c.text)+'</p><p class="fb">From: '+esc(c.name||'(no name)')+(c.contact?' &middot; '+esc(c.contact):'')+(c.from?' &middot; signed in as '+esc(c.from):'')
+  +'</p><p><button class="cbtn" data-id="'+esc(c.id)+'">Mark as dealt with (remove)</button></p></div>';}).join('');
+ L.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(!confirm('Remove this correction?'))return;
+  fetch('/api/corrections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id})}).then(load);});});
+ }).catch(function(){L.textContent='Could not load the corrections.';});}
+load();})();
+</script>"""
+write("corrections/index.html", shell("Corrections · " + TITLE, '<h1>Corrections</h1><p class="subtitle">Suggestions sent by readers, newest first. Only you can see this page.</p><div id="clist">Loading…</div>', 1, CJS))
 write("404.html", shell("Not found · " + TITLE, '<h1>Page not found</h1><p><a href="/index.html">Back to the start</a>.</p>', 0))

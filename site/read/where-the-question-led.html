@@ -40,6 +40,10 @@ a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
 .fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
 .toc li{margin:.25em 0}
+.fbform summary{cursor:pointer;padding:8px 0}
+.fbform textarea,.fbform input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px}
+.fbform button,.cbtn{font:600 14px system-ui,sans-serif;padding:7px 16px;border:0;border-radius:6px;background:var(--river);color:#fff;cursor:pointer}
+.fbmsg{font:14px system-ui,sans-serif;color:var(--river-deep)}
 .toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
 .door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
@@ -115,7 +119,7 @@ walking away from Jerusalem”.</strong></p>
 usually translated “faith” is discussed. Joshua’s picture is of
 allegiance as a loyalty kept day by day, not a single decision made
 once.</p>
-</dd></dl></details><p class="fb">Spotted a mistake, or a reading that seems unfair to either tradition? <a href="mailto:bibleandquran.org@gmail.com?subject=Correction:%20Where%20the%20Question%20Led">Suggest a correction</a>.</p><div class="pn"><a href="the-same-foodbank.html">&larr; The Same Foodbank</a><a href="acknowledgements.html">Acknowledgements &rarr;</a></div>
+</dd></dl></details><details class="box fbform"><summary><strong>Suggest a correction</strong> <span style="font-weight:400;color:var(--ink-soft)">: a mistake, or a reading that seems unfair to either tradition</span></summary><form data-page="Where the Question Led"><p><label>What should change, and why?<br><textarea name="rtext" required maxlength="4000" rows="5"></textarea></label></p><p><label>Your name (optional)<br><input name="rname" maxlength="200"></label></p><p><label>Email, if you would like a reply (optional)<br><input name="rcontact" type="email" maxlength="200"></label></p><p><button type="submit">Send to the author</button> <span class="fbmsg" role="status"></span></p></form></details><div class="pn"><a href="the-same-foodbank.html">&larr; The Same Foodbank</a><a href="acknowledgements.html">Acknowledgements &rarr;</a></div>
 </main>
 <footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
 <script>window.NOTES={"tx171a": ["fiṭra", "<p>See the note on “fiṭra” at Chapter 3, where the term first appears,\nand the Chapter 31 note on “the religion of the original human\nconstitution” (Quran 30:30; 21:25).</p>\n"], "tx264a": ["some of them Muslims", "<p>Muslim scholars who read the Quran with historical and literary\nmethods include Nasr Hamid Abu Zayd, Rethinking the Qur’an: Towards a\nHumanistic Hermeneutics; Fazlur Rahman, Major Themes of the Qur’an; and\nAbdullah Saeed, Reading the Qur’an in the Twenty-First Century: A\nContextualist Approach. They do not agree with one another, and some\nhave been sharply criticised by other Muslims. Hamza’s own response is\ngiven in Reading a Friend’s Book.</p>\n"], "tx155a": ["their eyes were opened", "<p>The Greek of Luke 24:31, diēnoichthēsan de autōn hoi ophthalmoi\n(“their eyes were opened”), reproduces almost exactly the language of\nthe Septuagint at Genesis 3:7: diēnoichthēsan hoi ophthalmoi tōn duo\n(“the eyes of both of them were opened”). The verbal echo may be\ndeliberate in Luke, but the evidence is not conclusive, since Luke uses\nthe same verb elsewhere, for the opening of the scriptures and of the\ndisciples’ minds (24:32, 24:45). The first eyes to open in Scripture see\nshame and reach for covering; the last eyes to open in Luke’s Gospel see\nJesus, and the two disciples return to Jerusalem with news rather than\nhiding. The story that began with eyes opening to failure ends with eyes\nopening to recognition. <strong>The Emmaus story is told in The Question\nGathers a Community; see</strong> <strong>the note on “two people\nwalking away from Jerusalem”.</strong></p>\n"], "tx265a": ["the way allegiance is kept", "<p>See the note on “allegiance” at Chapter 8, where the Greek word\nusually translated “faith” is discussed. Joshua’s picture is of\nallegiance as a loyalty kept day by day, not a single decision made\nonce.</p>\n"]};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
@@ -130,5 +134,11 @@ box.querySelector('button').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
 })();
+</script><script>
+document.querySelectorAll('.fbform form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var b=f.querySelector('button'),m=f.querySelector('.fbmsg');b.disabled=true;m.textContent='Sending…';
+ fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:f.dataset.page,text:f.elements.rtext.value,name:f.elements.rname.value,contact:f.elements.rcontact.value})})
+ .then(function(r){return r.json();}).then(function(j){if(j.ok){f.reset();m.textContent='Thank you. Your suggestion has been sent to the author.';}else{m.textContent=j.error||'Sorry, it could not be sent.';}})
+ .catch(function(){m.textContent='Sorry, it could not be sent. Please try again.';}).then(function(){b.disabled=false;});});});
 </script>
 </body></html>

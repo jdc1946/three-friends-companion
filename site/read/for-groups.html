@@ -40,6 +40,10 @@ a.ref{text-decoration:none;border-bottom:1px dotted var(--river)}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:2.5em 0 0;font:15px system-ui,sans-serif}
 .fb{font:14px system-ui,sans-serif;color:var(--ink-soft);margin-top:2em}
 .toc li{margin:.25em 0}
+.fbform summary{cursor:pointer;padding:8px 0}
+.fbform textarea,.fbform input{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:6px}
+.fbform button,.cbtn{font:600 14px system-ui,sans-serif;padding:7px 16px;border:0;border-radius:6px;background:var(--river);color:#fff;cursor:pointer}
+.fbmsg{font:14px system-ui,sans-serif;color:var(--river-deep)}
 .toc .act{list-style:none;margin:1.2em 0 .3em -1.2em;font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.5em 0}
 .door{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink)}
@@ -90,7 +94,7 @@ footer{max-width:720px;margin:0 auto;padding:20px;font:13px/1.5 system-ui,sans-s
 <p>A small mixed-faith group, usually meeting for ninety minutes to two hours; a shared theme chosen in advance (hospitality, Abraham, justice; this book’s own chapters would work as well as any); each tradition’s text read aloud by someone who holds it; hosting rotated between traditions over time; and one governing rule above the rest: better disagreement, not forced consensus.</p>
 
 <p><em>This book is one long Scriptural Reasoning table, narrowed to two readers and carried on for years rather than an afternoon. The resources above will help you to pull up a chair of your own.</em></p>
-<p class="fb">Spotted a mistake, or a reading that seems unfair to either tradition? <a href="mailto:bibleandquran.org@gmail.com?subject=Correction:%20For%20Groups">Suggest a correction</a>.</p><div class="pn"><a href="acknowledgements.html">&larr; Acknowledgements</a><span></span></div>
+<details class="box fbform"><summary><strong>Suggest a correction</strong> <span style="font-weight:400;color:var(--ink-soft)">: a mistake, or a reading that seems unfair to either tradition</span></summary><form data-page="For Groups"><p><label>What should change, and why?<br><textarea name="rtext" required maxlength="4000" rows="5"></textarea></label></p><p><label>Your name (optional)<br><input name="rname" maxlength="200"></label></p><p><label>Email, if you would like a reply (optional)<br><input name="rcontact" type="email" maxlength="200"></label></p><p><button type="submit">Send to the author</button> <span class="fbmsg" role="status"></span></p></form></details><div class="pn"><a href="acknowledgements.html">&larr; Acknowledgements</a><span></span></div>
 </main>
 <footer>Three Friends, One Conversation &middot; John Drummond Clark. Prototype built from the manuscript of 1 October 2026. Scripture quotations in the text are from the NRSV (Anglicized); Qur’an quotations are as given in the book. Scripture references link to Bible Gateway and quran.com.</footer>
 <script>window.NOTES={};</script><div id="note" role="dialog" aria-live="polite"><button aria-label="Close">&times;</button><div class="h"></div><div class="b"></div></div>
@@ -105,5 +109,11 @@ box.querySelector('button').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 box.querySelectorAll&&box.addEventListener('click',function(e){var t=e.target.closest('a');if(t&&t.href&&t.host!==location.host){t.target='_blank';t.rel='noopener';}});
 })();
+</script><script>
+document.querySelectorAll('.fbform form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
+ var b=f.querySelector('button'),m=f.querySelector('.fbmsg');b.disabled=true;m.textContent='Sending…';
+ fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:f.dataset.page,text:f.elements.rtext.value,name:f.elements.rname.value,contact:f.elements.rcontact.value})})
+ .then(function(r){return r.json();}).then(function(j){if(j.ok){f.reset();m.textContent='Thank you. Your suggestion has been sent to the author.';}else{m.textContent=j.error||'Sorry, it could not be sent.';}})
+ .catch(function(){m.textContent='Sorry, it could not be sent. Please try again.';}).then(function(){b.disabled=false;});});});
 </script>
 </body></html>

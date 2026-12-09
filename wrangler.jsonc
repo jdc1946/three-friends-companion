@@ -14,10 +14,11 @@
     { "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }
   ],
   "durable_objects": {
-    "bindings": [{ "name": "QUOTA", "class_name": "Quota" }]
+    "bindings": [{ "name": "QUOTA", "class_name": "Quota" }, { "name": "INBOX", "class_name": "Inbox" }]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["Quota"] }
+    { "tag": "v1", "new_sqlite_classes": ["Quota"] },
+    { "tag": "v2", "new_sqlite_classes": ["Inbox"] }
   ],
   "observability": { "enabled": true }
 }

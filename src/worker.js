@@ -130,10 +130,94 @@ async function ask(request, env) {
   return json({ answer, remaining });
 }
 
+
+// ---------------------------------------------------------------- corrections
+// Readers' suggested corrections are kept here, in one store, and read on the
+// private Corrections page. Only the owners' sign-in addresses may read them.
+const OWNERS = ["johndrummondclark@gmail.com", "john_d_clark@btinternet.com"];
+
+export class Inbox {
+  constructor(ctx) {
+    this.ctx = ctx;
+  }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/add") {
+      const item = await request.json();
+      const key = "c:" + String(Date.now()).padStart(15, "0") + ":" + crypto.randomUUID().slice(0, 8);
+      await this.ctx.storage.put(key, { ...item, id: key });
+      return json({ ok: true });
+    }
+    if (url.pathname === "/list") {
+      const all = await this.ctx.storage.list({ prefix: "c:", reverse: true, limit: 500 });
+      return json({ items: [...all.values()] });
+    }
+    if (url.pathname === "/delete") {
+      const { id } = await request.json();
+      if (typeof id === "string" && id.startsWith("c:")) await this.ctx.storage.delete(id);
+      return json({ ok: true });
+    }
+    return json({ error: "Not found" }, 404);
+  }
+}
+
+function inbox(env) {
+  return env.INBOX.get(env.INBOX.idFromName("corrections"));
+}
+
+function viewer(request) {
+  return (request.headers.get("Cf-Access-Authenticated-User-Email") || "").toLowerCase();
+}
+
+async function suggest(request, env) {
+  if (request.method !== "POST") return json({ error: "Please use the form." }, 405);
+  const origin = request.headers.get("Origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) {
+    return json({ error: "Corrections can only be sent from this site." }, 403);
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "The correction could not be read." }, 400);
+  }
+  const text = String(body.text || "").trim();
+  if (!text) return json({ error: "Please describe the correction." }, 400);
+  if (text.length > 4000) return json({ error: "Please keep it under 4,000 characters." }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  const q = await (await env.QUOTA.get(env.QUOTA.idFromName("fb|" + ip + "|" + day)).fetch("https://quota/")).json();
+  if (!q.ok) return json({ error: "Thank you, but that is the limit for today. Please send more tomorrow." }, 429);
+  await inbox(env).fetch("https://inbox/add", {
+    method: "POST",
+    body: JSON.stringify({
+      when: new Date().toISOString(),
+      page: String(body.page || "").slice(0, 200),
+      name: String(body.name || "").trim().slice(0, 200),
+      contact: String(body.contact || "").trim().slice(0, 200),
+      text,
+      from: viewer(request),
+    }),
+  });
+  return json({ ok: true });
+}
+
+async function corrections(request, env) {
+  if (!OWNERS.includes(viewer(request))) return json({ error: "Only the author can read corrections." }, 403);
+  if (request.method === "POST") {
+    const { id } = await request.json();
+    await inbox(env).fetch("https://inbox/delete", { method: "POST", body: JSON.stringify({ id }) });
+    return json({ ok: true });
+  }
+  return inbox(env).fetch("https://inbox/list");
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/ask") return ask(request, env);
+    if (url.pathname === "/api/suggest") return suggest(request, env);
+    if (url.pathname === "/api/corrections") return corrections(request, env);
     return env.ASSETS.fetch(request);
   },
 };
