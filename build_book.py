@@ -463,7 +463,7 @@ ASK_JS = r"""<script>
  function esc(t){return t.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
  function paras(t){return t.trim().split(/\n\s*\n/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';}).join('');}
  function add(c,h){var d=document.createElement('div');d.className=c;d.innerHTML=h;log.appendChild(d);return d;}
- document.querySelectorAll('.ask-eg button').forEach(function(b){b.addEventListener('click',function(){box.value=b.textContent;box.focus();});});
+ document.querySelectorAll('.ask-eg button').forEach(function(b){b.addEventListener('click',function(){box.value=b.textContent;form.requestSubmit();});});
  form.addEventListener('submit',function(e){e.preventDefault();var q=box.value.trim();if(!q)return;
   add('ask-q',esc(q));var a=add('ask-a ask-wait','Reading the book and writing an answer…');btn.disabled=true;box.value='';hist.push({role:'user',content:q});
   fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})})
