@@ -84,15 +84,19 @@ async function ask(request, env) {
   }
   messages = messages.map((m) => ({ role: m.role, content: m.content.slice(0, 6000) }));
 
-  // Daily limit, by the visitor's internet address.
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const day = new Date().toISOString().slice(0, 10);
-  const counter = env.QUOTA.get(env.QUOTA.idFromName(ip + "|" + day));
-  const quota = await (await counter.fetch("https://quota/")).json();
-  if (!quota.ok) {
-    return json({ error: "You have asked 20 questions today, which is the daily limit. Please come back tomorrow.", remaining: 0 }, 429);
+  // Daily limit, by the visitor's internet address. The author, signed in
+  // through Cloudflare Access with one of his own addresses, has no limit.
+  let remaining = null;
+  if (!OWNERS.includes(viewer(request))) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const day = new Date().toISOString().slice(0, 10);
+    const counter = env.QUOTA.get(env.QUOTA.idFromName(ip + "|" + day));
+    const quota = await (await counter.fetch("https://quota/")).json();
+    if (!quota.ok) {
+      return json({ error: "You have asked 20 questions today, which is the daily limit. Please come back tomorrow.", remaining: 0 }, 429);
+    }
+    remaining = DAILY_LIMIT - quota.used;
   }
-  const remaining = DAILY_LIMIT - quota.used;
 
   const ask = (msgs) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",

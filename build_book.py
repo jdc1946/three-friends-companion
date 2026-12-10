@@ -487,7 +487,7 @@ ASK_JS = r"""<script>
   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
   .then(function(x){a.classList.remove('ask-wait');if(x.ok&&x.j.answer){a.innerHTML=paras(x.j.answer);hist.push({role:'assistant',content:x.j.answer});}
    else{a.classList.add('ask-err');a.textContent=(x.j&&x.j.error)||'Sorry, something went wrong.';hist.pop();}
-   if(x.j&&typeof x.j.remaining==='number')left.textContent=x.j.remaining+' questions left today';})
+   if(x.j&&typeof x.j.remaining==='number')left.textContent=x.j.remaining+' questions left today';else if(x.j&&x.j.answer&&x.j.remaining===null)left.textContent='No daily limit for the author';})
   .catch(function(){a.classList.remove('ask-wait');a.classList.add('ask-err');a.textContent='The question could not be sent. Please try again.';hist.pop();})
   .then(function(){btn.disabled=false;});});
  box.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))form.requestSubmit();});
