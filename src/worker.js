@@ -94,7 +94,7 @@ async function ask(request, env) {
   }
   const remaining = DAILY_LIMIT - quota.used;
 
-  const reply = await fetch("https://api.anthropic.com/v1/messages", {
+  const ask = (msgs) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
       "x-api-key": env.ANTHROPIC_API_KEY,
@@ -110,10 +110,12 @@ async function ask(request, env) {
         // question within a few minutes of another reads it at a small fraction of the price.
         { type: "text", text: BOOK_TEXT, cache_control: { type: "ephemeral" } },
       ],
-      messages,
+      messages: msgs,
     }),
   });
+  const textOf = (data) => (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
 
+  const reply = await ask(messages);
   if (!reply.ok) {
     console.log("Anthropic error", reply.status, await reply.text());
     const busy = reply.status === 429 || reply.status === 529;
@@ -124,12 +126,56 @@ async function ask(request, env) {
       remaining,
     }, 502);
   }
-
   const data = await reply.json();
-  const answer = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n\n").trim();
+  let answer = textOf(data);
   if (data.stop_reason && data.stop_reason !== "end_turn") console.log("stop_reason", data.stop_reason, JSON.stringify(data.usage));
   if (!answer) return json({ error: "Sorry, no answer came back. Please try again.", remaining }, 502);
+
+  // Check every quotation against the book. If any is not in it word for
+  // word, ask once for a corrected answer; anything still wrong after that
+  // loses its quotation marks, so it no longer claims to be the book's words.
+  let bad = badQuotes(answer);
+  if (bad.length) {
+    console.log("quotes not in book", JSON.stringify(bad));
+    const fix = await ask([
+      ...messages,
+      { role: "assistant", content: answer },
+      { role: "user", content:
+        "Before this answer is shown: these words are in quotation marks but do not appear in the book exactly as given: " +
+        bad.map((q) => "\u201c" + q + "\u201d").join("; ") +
+        ". Find the real wording and who says it, and rewrite the whole answer so that every quotation is exact and correctly attributed. If you cannot find the words, say it in your own words without quotation marks, and do not attribute words to anyone who does not say them. Reply with the revised answer only, with no note about the change." },
+    ]);
+    if (fix.ok) {
+      const revised = textOf(await fix.json());
+      if (revised) answer = revised;
+    }
+    bad = badQuotes(answer);
+    if (bad.length) {
+      console.log("quotes still not in book", JSON.stringify(bad));
+      for (const q of bad) answer = answer.split("\u201c" + q + "\u201d").join(q).split('"' + q + '"').join(q);
+    }
+  }
   return json({ answer, remaining });
+}
+
+// ---------------------------------------------------------------- quotation check
+const norm = (t) => t.toLowerCase()
+  .replace(/[\u2018\u2019\u02bc`]/g, "'").replace(/[\u201c\u201d]/g, '"')
+  .replace(/[\u2013\u2014]/g, "-").replace(/\*/g, "")
+  .replace(/[^\p{L}\p{N}'\- ]+/gu, " ").replace(/\s+/g, " ").trim();
+let BOOK_NORM = null;
+function badQuotes(answer) {
+  if (!BOOK_NORM) BOOK_NORM = " " + norm(BOOK_TEXT) + " ";
+  const found = [];
+  const re = /\u201c([^\u201d]{2,600})\u201d|"([^"\n]{2,600})"/g;
+  let m;
+  while ((m = re.exec(answer))) {
+    const q = m[1] || m[2];
+    // An ellipsis joins pieces quoted from one place: check each piece.
+    const pieces = q.split(/\u2026|\.\.\./).map(norm).filter((p) => p.split(" ").length >= 3);
+    if (pieces.some((p) => !BOOK_NORM.includes(" " + p + " ") && !BOOK_NORM.includes(p))) found.push(q);
+  }
+  return found;
 }
 
 
