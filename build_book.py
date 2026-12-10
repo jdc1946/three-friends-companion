@@ -304,7 +304,7 @@ def shell(title, body, depth, extra=""):
     r = "../" * depth
     return """<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>%s</title>%s<style>%s</style></head>
+<meta name="robots" content="noindex, nofollow"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/favicon.png"><title>%s</title>%s<style>%s</style></head>
 <body>
 <header class="top"><a class="brand" href="%sindex.html">%s</a><a href="%sread/index.html">Read</a><a href="%spaths/friend.html">Paths</a><a href="%sask/index.html">Ask</a></header>
 <div class="proto">Private prototype for evaluation. The text is a draft under copy-edit and will change.</div>
